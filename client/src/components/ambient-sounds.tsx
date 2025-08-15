@@ -16,7 +16,7 @@ export function AmbientSounds() {
   } = useAmbientSounds();
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 pb-12 transition-colors duration-300">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 pb-12 transition-colors duration-300"></div>
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
           <Music className="h-5 w-5 text-primary-500 mr-2" />
