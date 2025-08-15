@@ -29,8 +29,8 @@ export function FocusTimer() {
       </div>
 
       {/* Timer Display */}
-      <div className="text-center mb-8">
-        <div className="text-6xl sm:text-7xl font-bold text-gray-900 dark:text-white mb-2 font-mono">
+      <div className="text-center mb-6">
+        <div className="text-4xl font-bold text-gray-900 dark:text-white mb-3 font-mono">
           {formatTime(timeRemaining)}
         </div>
         <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-4">
@@ -39,14 +39,12 @@ export function FocusTimer() {
             style={{ width: `${progress}%` }}
           />
         </div>
-      </div>
-
-      {/* Timer Controls */}
-      <div className="flex items-center justify-center space-x-4 mb-6">
+        
+        {/* Timer Controls */}
         <Button 
           onClick={toggleTimer}
           data-testid="timer-toggle"
-          className="bg-primary-500 hover:bg-primary-600 text-white px-8 py-3"
+          className="bg-primary-500 hover:bg-primary-600 text-white px-6 py-2"
         >
           {isRunning ? (
             <>
@@ -63,25 +61,23 @@ export function FocusTimer() {
       </div>
 
       {/* Duration Presets */}
-      <div className="space-y-3">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {TIMER_PRESETS.map((duration) => (
-            <Button
-              key={duration}
-              onClick={() => setDuration(duration)}
-              data-testid={`button-preset-${duration}`}
-              disabled={isRunning}
-              variant={selectedDuration === duration ? "default" : "outline"}
-              className={`h-12 text-base font-medium ${
-                selectedDuration === duration
-                  ? 'bg-primary-500 hover:bg-primary-600 text-white border-primary-500'
-                  : 'border-gray-300 dark:border-gray-600 hover:border-primary-500 dark:hover:border-primary-500'
-              }`}
-            >
-              {duration}m
-            </Button>
-          ))}
-        </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {TIMER_PRESETS.map((duration) => (
+          <Button
+            key={duration}
+            onClick={() => setDuration(duration)}
+            data-testid={`button-preset-${duration}`}
+            disabled={isRunning}
+            variant={selectedDuration === duration ? "default" : "outline"}
+            className={`h-10 text-sm font-medium ${
+              selectedDuration === duration
+                ? 'bg-primary-500 hover:bg-primary-600 text-white border-primary-500'
+                : 'border-gray-300 dark:border-gray-600 hover:border-primary-500 dark:hover:border-primary-500'
+            }`}
+          >
+            {duration}m
+          </Button>
+        ))}
       </div>
     </div>
   );
