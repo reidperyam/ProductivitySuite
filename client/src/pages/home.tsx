@@ -44,10 +44,9 @@ export default function Home() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left Column: Timer and Sound Controls */}
-          <div className="lg:col-span-2 space-y-6">
+          {/* Left Column: Timer */}
+          <div className="lg:col-span-2">
             <FocusTimer />
-            <AmbientSounds />
           </div>
 
           {/* Right Column: Tasks and Notes */}
@@ -55,6 +54,11 @@ export default function Home() {
             <TaskList />
             <NotesSection />
           </div>
+        </div>
+
+        {/* Bottom Section: Ambient Sounds */}
+        <div className="mt-8">
+          <AmbientSounds />
         </div>
       </main>
     </div>
