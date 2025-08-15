@@ -76,25 +76,52 @@ export function useAmbientSounds() {
     return { source, gainNode };
   };
 
-  const toggleSoundSelection = (soundId: string) => {
+  const toggleSoundSelection = async (soundId: string) => {
     if (selectedSounds.includes(soundId)) {
+      // Deselecting a sound - stop it if playing and remove from selection
+      const audioNode = audioNodesRef.current.get(soundId);
+      if (audioNode) {
+        audioNode.source.stop();
+        audioNodesRef.current.delete(soundId);
+      }
       setSelectedSounds(selectedSounds.filter(id => id !== soundId));
     } else {
-      setSelectedSounds([...selectedSounds, soundId]);
+      // Selecting a sound - add to selection and start immediately if player is running
+      const newSelectedSounds = [...selectedSounds, soundId];
+      setSelectedSounds(newSelectedSounds);
+      
+      // If player is currently running, start this new sound immediately
+      if (isPlaying && audioContextRef.current) {
+        const audioNode = await createLoopingSource(soundId);
+        if (audioNode) {
+          audioNodesRef.current.set(soundId, audioNode);
+        }
+      }
     }
   };
 
   const startSelectedSounds = async () => {
     if (!audioContextRef.current || selectedSounds.length === 0) return;
 
-    // Stop any currently playing sounds
-    stopAllSounds();
+    // Stop any currently playing sounds that are not selected
+    const currentlyPlaying = Array.from(audioNodesRef.current.keys());
+    currentlyPlaying.forEach(soundId => {
+      if (!selectedSounds.includes(soundId)) {
+        const audioNode = audioNodesRef.current.get(soundId);
+        if (audioNode) {
+          audioNode.source.stop();
+          audioNodesRef.current.delete(soundId);
+        }
+      }
+    });
 
-    // Start all selected sounds
+    // Start all selected sounds that aren't already playing
     for (const soundId of selectedSounds) {
-      const audioNode = await createLoopingSource(soundId);
-      if (audioNode) {
-        audioNodesRef.current.set(soundId, audioNode);
+      if (!audioNodesRef.current.has(soundId)) {
+        const audioNode = await createLoopingSource(soundId);
+        if (audioNode) {
+          audioNodesRef.current.set(soundId, audioNode);
+        }
       }
     }
     setIsPlaying(true);
