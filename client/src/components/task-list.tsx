@@ -52,45 +52,28 @@ export function TaskList() {
           <CheckSquare className="h-5 w-5 text-primary-500 mr-2" />
           Tasks
         </h2>
-        <Button
-          onClick={clearCompleted}
-          data-testid="button-clear-completed"
-          variant="ghost"
-          size="sm"
-          className="text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400"
-          disabled={completedCount === 0}
-        >
-          <Trash2 className="h-4 w-4 mr-1" />
-          Clear completed
-        </Button>
       </div>
 
-      {/* Add New Task */}
-      <div className="mb-6">
-        <div className="flex space-x-3">
-          <Input
-            value={newTaskText}
-            onChange={(e) => setNewTaskText(e.target.value)}
-            onKeyPress={handleKeyPress}
-            placeholder="Add a new task..."
-            data-testid="input-new-task"
-            className="flex-1"
+      
+
+      {/* Task Stats Display */}
+      <div className="text-center mb-8">
+        <div className="text-6xl sm:text-7xl font-bold text-gray-900 dark:text-white mb-2 font-mono">
+          {completedCount}/{tasks.length}
+        </div>
+        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-4">
+          <div 
+            className="bg-primary-500 h-2 rounded-full transition-all duration-1000"
+            style={{ width: `${tasks.length > 0 ? (completedCount / tasks.length) * 100 : 0}%` }}
           />
-          <Button
-            onClick={addTask}
-            data-testid="button-add-task"
-            disabled={!newTaskText.trim()}
-          >
-            <Plus className="h-4 w-4" />
-          </Button>
         </div>
       </div>
 
       {/* Task List */}
-      <div className="space-y-3 max-h-80 overflow-y-auto">
+      <div className="space-y-3 max-h-40 overflow-y-auto mb-6">
         {tasks.length === 0 ? (
-          <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-            No tasks yet. Add one above to get started!
+          <div className="text-center py-4 text-gray-500 dark:text-gray-400">
+            No tasks yet. Add one below!
           </div>
         ) : (
           tasks.map((task) => (
@@ -129,15 +112,53 @@ export function TaskList() {
         )}
       </div>
 
-      {/* Task Stats */}
-      {tasks.length > 0 && (
-        <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
-          <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
-            <span data-testid="text-task-total">{tasks.length} tasks total</span>
-            <span data-testid="text-task-completed">{completedCount} completed</span>
+      {/* Task Controls */}
+      <div className="flex items-center justify-center space-x-4 mb-6">
+        <Button
+          onClick={clearCompleted}
+          data-testid="button-clear-completed"
+          variant="secondary"
+          className="px-6 py-3"
+          disabled={completedCount === 0}
+        >
+          <Trash2 className="h-4 w-4 mr-2" />
+          Clear
+        </Button>
+      </div>
+
+      {/* Add New Task */}
+      <div className="grid grid-cols-1 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Add New Task
+          </label>
+          <div className="flex space-x-3">
+            <Input
+              value={newTaskText}
+              onChange={(e) => setNewTaskText(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="Enter task description..."
+              data-testid="input-new-task"
+              className="flex-1"
+            />
+            <Button
+              onClick={addTask}
+              data-testid="button-add-task"
+              disabled={!newTaskText.trim()}
+            >
+              <Plus className="h-4 w-4" />
+            </Button>
           </div>
         </div>
-      )}
+      </div>
+
+      <div className="mt-4">
+        <div className="text-center">
+          <span className="text-sm text-gray-700 dark:text-gray-300">
+            Track your progress with task completion
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

@@ -65,55 +65,75 @@ export function NotesSection() {
           <StickyNote className="h-5 w-5 text-primary-500 mr-2" />
           Notes
         </h2>
-        <div className="flex items-center space-x-3">
-          {/* Auto-save indicator */}
-          <span 
-            className={`text-xs flex items-center ${
-              autoSaveStatus === 'saved' 
-                ? 'text-green-600 dark:text-green-400' 
-                : autoSaveStatus === 'saving'
-                ? 'text-yellow-600 dark:text-yellow-400'
-                : 'text-red-600 dark:text-red-400'
-            }`}
-            data-testid="text-save-status"
-          >
-            {autoSaveStatus === 'saved' && <Check className="h-3 w-3 mr-1" />}
-            {autoSaveStatus === 'saved' ? 'Saved' : autoSaveStatus === 'saving' ? 'Saving...' : 'Error'}
-          </span>
-          <Button
-            onClick={copyToClipboard}
-            data-testid="button-copy-notes"
-            variant="ghost"
-            size="sm"
-            className="text-gray-500 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400"
-            disabled={!notes.trim()}
-          >
-            <Copy className="h-4 w-4 mr-1" />
-            Copy
-          </Button>
+      </div>
+
+      {/* Word Count Display */}
+      <div className="text-center mb-8">
+        <div className="text-6xl sm:text-7xl font-bold text-gray-900 dark:text-white mb-2 font-mono">
+          {wordCount}
+        </div>
+        <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+          {wordCount === 1 ? 'word' : 'words'}
         </div>
       </div>
 
-      {/* Notes Editor */}
-      <div className="relative">
-        <Textarea
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          placeholder="Write your notes here... They'll be saved automatically as you type."
-          rows={12}
-          data-testid="textarea-notes"
-          className="w-full resize-none"
-        />
+      {/* Quick Actions */}
+      <div className="flex items-center justify-center space-x-4 mb-6">
+        <Button
+          onClick={copyToClipboard}
+          data-testid="button-copy-notes"
+          className="bg-primary-500 hover:bg-primary-600 text-white px-8 py-3"
+          disabled={!notes.trim()}
+        >
+          <Copy className="h-4 w-4 mr-2" />
+          Copy
+        </Button>
+        <Button 
+          onClick={() => setNotes('')}
+          variant="secondary"
+          className="px-6 py-3"
+          disabled={!notes.trim()}
+        >
+          Clear
+        </Button>
       </div>
 
-      {/* Notes Footer */}
-      <div className="mt-4 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-        <span data-testid="text-word-count">
-          {wordCount} {wordCount === 1 ? 'word' : 'words'}
-        </span>
-        <span data-testid="text-last-saved">
-          {lastSaved ? `Last saved ${formatLastSaved(lastSaved)}` : ''}
-        </span>
+      {/* Notes Editor */}
+      <div className="grid grid-cols-1 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 flex items-center justify-between">
+            <span>Notes</span>
+            <span 
+              className={`text-xs flex items-center ${
+                autoSaveStatus === 'saved' 
+                  ? 'text-green-600 dark:text-green-400' 
+                  : autoSaveStatus === 'saving'
+                  ? 'text-yellow-600 dark:text-yellow-400'
+                  : 'text-red-600 dark:text-red-400'
+              }`}
+              data-testid="text-save-status"
+            >
+              {autoSaveStatus === 'saved' && <Check className="h-3 w-3 mr-1" />}
+              {autoSaveStatus === 'saved' ? 'Saved' : autoSaveStatus === 'saving' ? 'Saving...' : 'Error'}
+            </span>
+          </label>
+          <Textarea
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Write your notes here... They'll be saved automatically as you type."
+            rows={6}
+            data-testid="textarea-notes"
+            className="w-full resize-none"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <div className="text-center">
+          <span className="text-sm text-gray-700 dark:text-gray-300">
+            {lastSaved ? `Last saved ${formatLastSaved(lastSaved)}` : 'Auto-saves as you type'}
+          </span>
+        </div>
       </div>
     </div>
   );
