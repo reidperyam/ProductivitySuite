@@ -60,15 +60,6 @@ export function FocusTimer() {
             </>
           )}
         </Button>
-        <Button 
-          onClick={resetTimer}
-          data-testid="timer-reset"
-          variant="secondary"
-          className="px-6 py-3"
-        >
-          <RotateCcw className="h-4 w-4 mr-2" />
-          Reset
-        </Button>
       </div>
 
       {/* Duration Presets */}
