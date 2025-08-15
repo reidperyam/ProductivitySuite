@@ -17,7 +17,7 @@ export function AmbientSounds() {
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
           <Music className="h-5 w-5 text-primary-500 mr-2" />
-          Ambient Sounds
+          Ambient Noise
         </h2>
         <div className="flex items-center space-x-3">
           <Volume2 className="h-4 w-4 text-gray-500 dark:text-gray-400" />
@@ -36,8 +36,8 @@ export function AmbientSounds() {
         </div>
       </div>
 
-      {/* Sound Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+      {/* Noise Controls */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {sounds.map((sound) => {
           const playing = isPlaying(sound.id);
           return (

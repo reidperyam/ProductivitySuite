@@ -9,10 +9,24 @@ export const AMBIENT_SOUNDS: AmbientSound[] = [
     active: false,
   },
   {
-    id: 'rain',
-    name: 'Rain',
-    icon: 'fas fa-cloud-rain',
-    color: '#3b82f6',
+    id: 'pinknoise',
+    name: 'Pink Noise',
+    icon: 'fas fa-water',
+    color: '#ec4899',
+    active: false,
+  },
+  {
+    id: 'brownnoise',
+    name: 'Brown Noise',
+    icon: 'fas fa-mountain',
+    color: '#a16207',
+    active: false,
+  },
+  {
+    id: 'greynoise',
+    name: 'Grey Noise',
+    icon: 'fas fa-waves',
+    color: '#6b7280',
     active: false,
   },
 ];
@@ -31,7 +45,7 @@ export function generateWhiteNoise(audioContext: AudioContext, duration: number)
   return buffer;
 }
 
-// Generate pink noise (better for rain-like sounds)
+// Generate pink noise (1/f noise - deeper, softer than white noise)
 export function generatePinkNoise(audioContext: AudioContext, duration: number): AudioBuffer {
   const sampleRate = audioContext.sampleRate;
   const frameCount = sampleRate * duration;
@@ -50,6 +64,47 @@ export function generatePinkNoise(audioContext: AudioContext, duration: number):
     b5 = -0.7616 * b5 - white * 0.0168980;
     output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
     b6 = white * 0.115926;
+  }
+
+  return buffer;
+}
+
+// Generate brown noise (red noise - deeper, more bass-heavy)
+export function generateBrownNoise(audioContext: AudioContext, duration: number): AudioBuffer {
+  const sampleRate = audioContext.sampleRate;
+  const frameCount = sampleRate * duration;
+  const buffer = audioContext.createBuffer(1, frameCount, sampleRate);
+  const output = buffer.getChannelData(0);
+
+  let lastOut = 0;
+  for (let i = 0; i < frameCount; i++) {
+    const white = Math.random() * 2 - 1;
+    output[i] = (lastOut + (0.02 * white)) / 1.02;
+    lastOut = output[i];
+    output[i] *= 3.5; // Amplify
+  }
+
+  return buffer;
+}
+
+// Generate grey noise (psychoacoustic white noise - balanced for human perception)
+export function generateGreyNoise(audioContext: AudioContext, duration: number): AudioBuffer {
+  const sampleRate = audioContext.sampleRate;
+  const frameCount = sampleRate * duration;
+  const buffer = audioContext.createBuffer(1, frameCount, sampleRate);
+  const output = buffer.getChannelData(0);
+
+  // Grey noise is white noise shaped by the inverse of the equal-loudness curve
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0;
+  
+  for (let i = 0; i < frameCount; i++) {
+    const white = Math.random() * 2 - 1;
+    // Apply filtering to approximate psychoacoustic weighting
+    b0 = 0.97 * b0 + white * 0.08;
+    b1 = 0.86 * b1 + white * 0.23;
+    b2 = 0.69 * b2 + white * 0.45;
+    b3 = 0.34 * b3 + white * 0.71;
+    output[i] = (b0 + b1 + b2 + b3) * 0.25;
   }
 
   return buffer;

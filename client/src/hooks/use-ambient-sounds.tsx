@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
-import { AMBIENT_SOUNDS, generateWhiteNoise, generatePinkNoise } from '@/lib/ambient-sounds';
+import { AMBIENT_SOUNDS, generateWhiteNoise, generatePinkNoise, generateBrownNoise, generateGreyNoise } from '@/lib/ambient-sounds';
 import type { AmbientSound } from '@shared/schema';
 
 export function useAmbientSounds() {
@@ -47,8 +47,14 @@ export function useAmbientSounds() {
       case 'whitenoise':
         audioBuffer = generateWhiteNoise(audioContext, 2); // 2 seconds loop
         break;
-      case 'rain':
-        audioBuffer = generatePinkNoise(audioContext, 4); // Pink noise for rain-like sound
+      case 'pinknoise':
+        audioBuffer = generatePinkNoise(audioContext, 3); // Pink noise - softer than white noise
+        break;
+      case 'brownnoise':
+        audioBuffer = generateBrownNoise(audioContext, 4); // Brown noise - deeper, bass-heavy
+        break;
+      case 'greynoise':
+        audioBuffer = generateGreyNoise(audioContext, 3); // Grey noise - psychoacoustically balanced
         break;
       default:
         return null;
