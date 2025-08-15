@@ -10,6 +10,17 @@ export function useAmbientSounds() {
   const audioContextRef = useRef<AudioContext | null>(null);
   const audioNodesRef = useRef<Map<string, { source: AudioBufferSourceNode; gainNode: GainNode }>>(new Map());
 
+  // Ensure clean state on initialization - stop any sounds if playing but no sounds selected
+  useEffect(() => {
+    if (isPlaying && selectedSounds.length === 0) {
+      setIsPlaying(false);
+      audioNodesRef.current.forEach((audioNode) => {
+        audioNode.source.stop();
+      });
+      audioNodesRef.current.clear();
+    }
+  }, []);
+
   // Initialize audio context
   useEffect(() => {
     const initAudioContext = () => {
