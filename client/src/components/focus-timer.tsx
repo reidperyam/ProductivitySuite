@@ -64,9 +64,6 @@ export function FocusTimer() {
 
       {/* Duration Presets */}
       <div className="space-y-3">
-        <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Select Focus Duration
-        </h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {TIMER_PRESETS.map((duration) => (
             <Button
