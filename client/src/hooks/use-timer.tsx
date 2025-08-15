@@ -1,29 +1,16 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 
-type SessionType = 'focus' | 'break';
-
-interface TimerState {
-  timeRemaining: number;
-  isRunning: boolean;
-  currentSession: SessionType;
-  focusDuration: number;
-  breakDuration: number;
-  autoSwitchSessions: boolean;
-  progress: number;
-}
+export const TIMER_PRESETS = [15, 30, 45, 60] as const;
+export type TimerPreset = typeof TIMER_PRESETS[number];
 
 export function useTimer() {
-  const [focusDuration, setFocusDurationStorage] = useLocalStorage('focusDuration', 25);
-  const [breakDuration, setBreakDurationStorage] = useLocalStorage('breakDuration', 5);
-  const [autoSwitchSessions, setAutoSwitchSessionsStorage] = useLocalStorage('autoSwitchSessions', true);
-  
-  const [currentSession, setCurrentSession] = useState<SessionType>('focus');
-  const [timeRemaining, setTimeRemaining] = useState(focusDuration * 60);
+  const [selectedDuration, setSelectedDurationStorage] = useLocalStorage<TimerPreset>('selectedDuration', 30);
+  const [timeRemaining, setTimeRemaining] = useState(selectedDuration * 60);
   const [isRunning, setIsRunning] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  const totalTime = currentSession === 'focus' ? focusDuration * 60 : breakDuration * 60;
+  const totalTime = selectedDuration * 60;
   const progress = ((totalTime - timeRemaining) / totalTime) * 100;
 
   // Play notification sound
@@ -54,12 +41,6 @@ export function useTimer() {
           if (prev <= 1) {
             setIsRunning(false);
             playNotification();
-            
-            if (autoSwitchSessions) {
-              const nextSession = currentSession === 'focus' ? 'break' : 'focus';
-              setCurrentSession(nextSession);
-              return nextSession === 'focus' ? focusDuration * 60 : breakDuration * 60;
-            }
             return 0;
           }
           return prev - 1;
@@ -77,14 +58,14 @@ export function useTimer() {
         clearInterval(intervalRef.current);
       }
     };
-  }, [isRunning, currentSession, focusDuration, breakDuration, autoSwitchSessions, playNotification]);
+  }, [isRunning, playNotification]);
 
-  // Update time when durations change
+  // Update time when duration changes
   useEffect(() => {
     if (!isRunning) {
-      setTimeRemaining(currentSession === 'focus' ? focusDuration * 60 : breakDuration * 60);
+      setTimeRemaining(selectedDuration * 60);
     }
-  }, [focusDuration, breakDuration, currentSession, isRunning]);
+  }, [selectedDuration, isRunning]);
 
   const toggleTimer = () => {
     setIsRunning(prev => !prev);
@@ -92,40 +73,23 @@ export function useTimer() {
 
   const resetTimer = () => {
     setIsRunning(false);
-    setCurrentSession('focus');
-    setTimeRemaining(focusDuration * 60);
+    setTimeRemaining(selectedDuration * 60);
   };
 
-  const setFocusDuration = (duration: number) => {
-    setFocusDurationStorage(duration);
-    if (!isRunning && currentSession === 'focus') {
+  const setDuration = (duration: TimerPreset) => {
+    setSelectedDurationStorage(duration);
+    if (!isRunning) {
       setTimeRemaining(duration * 60);
     }
-  };
-
-  const setBreakDuration = (duration: number) => {
-    setBreakDurationStorage(duration);
-    if (!isRunning && currentSession === 'break') {
-      setTimeRemaining(duration * 60);
-    }
-  };
-
-  const setAutoSwitchSessions = (value: boolean) => {
-    setAutoSwitchSessionsStorage(value);
   };
 
   return {
     timeRemaining,
     isRunning,
-    currentSession,
-    focusDuration,
-    breakDuration,
-    autoSwitchSessions,
+    selectedDuration,
     progress,
     toggleTimer,
     resetTimer,
-    setFocusDuration,
-    setBreakDuration,
-    setAutoSwitchSessions,
+    setDuration,
   };
 }

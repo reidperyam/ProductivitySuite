@@ -1,25 +1,16 @@
-import { useState, useEffect } from 'react';
 import { Clock, Play, Pause, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Checkbox } from '@/components/ui/checkbox';
-import { useTimer } from '@/hooks/use-timer';
+import { useTimer, TIMER_PRESETS, type TimerPreset } from '@/hooks/use-timer';
 
 export function FocusTimer() {
   const {
     timeRemaining,
     isRunning,
-    currentSession,
-    focusDuration,
-    breakDuration,
-    autoSwitchSessions,
+    selectedDuration,
     progress,
     toggleTimer,
     resetTimer,
-    setFocusDuration,
-    setBreakDuration,
-    setAutoSwitchSessions
+    setDuration
   } = useTimer();
 
   const formatTime = (seconds: number) => {
@@ -80,51 +71,28 @@ export function FocusTimer() {
         </Button>
       </div>
 
-      {/* Timer Settings */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <Label htmlFor="focus-duration" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-            Focus Duration (minutes)
-          </Label>
-          <Input
-            id="focus-duration"
-            data-testid="input-focus-duration"
-            type="number"
-            min="1"
-            max="120"
-            value={focusDuration}
-            onChange={(e) => setFocusDuration(Number(e.target.value))}
-            className="w-full"
-          />
-        </div>
-        <div>
-          <Label htmlFor="break-duration" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-            Break Duration (minutes)
-          </Label>
-          <Input
-            id="break-duration"
-            data-testid="input-break-duration"
-            type="number"
-            min="1"
-            max="60"
-            value={breakDuration}
-            onChange={(e) => setBreakDuration(Number(e.target.value))}
-            className="w-full"
-          />
-        </div>
-      </div>
-
-      <div className="mt-4">
-        <div className="flex items-center space-x-2">
-          <Checkbox
-            id="auto-switch"
-            data-testid="checkbox-auto-switch"
-            checked={autoSwitchSessions}
-            onCheckedChange={(checked) => setAutoSwitchSessions(checked as boolean)}
-          />
-          <Label htmlFor="auto-switch" className="text-sm text-gray-700 dark:text-gray-300">
-            Automatically switch between focus and break sessions
-          </Label>
+      {/* Duration Presets */}
+      <div className="space-y-3">
+        <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          Select Focus Duration
+        </h3>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {TIMER_PRESETS.map((duration) => (
+            <Button
+              key={duration}
+              onClick={() => setDuration(duration)}
+              data-testid={`button-preset-${duration}`}
+              disabled={isRunning}
+              variant={selectedDuration === duration ? "default" : "outline"}
+              className={`h-12 text-base font-medium ${
+                selectedDuration === duration
+                  ? 'bg-primary-500 hover:bg-primary-600 text-white border-primary-500'
+                  : 'border-gray-300 dark:border-gray-600 hover:border-primary-500 dark:hover:border-primary-500'
+              }`}
+            >
+              {duration}m
+            </Button>
+          ))}
         </div>
       </div>
     </div>
