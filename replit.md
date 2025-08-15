@@ -47,3 +47,11 @@ The current implementation includes basic user management structures but does no
 - **UI Libraries**: Radix UI for accessible component primitives, Lucide React for icons, and various specialized libraries for enhanced functionality (date-fns, react-hook-form, etc.)
 
 The application prioritizes user experience with features like auto-save functionality, responsive design, keyboard shortcuts, and offline capabilities while maintaining a clean and intuitive interface.
+
+## Recent Changes
+
+### Deployment Configuration Fix (August 15, 2025)
+- **Issue**: Static deployment was failing because Vite builds files to `dist/public/` but deployment expects them in `dist/`
+- **Solution**: Created `build-for-deployment.sh` script that runs the standard build process and then moves files from `dist/public/` to `dist/` for proper deployment compatibility
+- **Usage**: Run `./build-for-deployment.sh` instead of `npm run build` for deployment builds
+- **Files affected**: New script created to handle file relocation without modifying protected Vite configuration files
