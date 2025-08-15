@@ -5,7 +5,8 @@ import type { AmbientSound } from '@shared/schema';
 
 export function useAmbientSounds() {
   const [masterVolume, setMasterVolumeStorage] = useLocalStorage('masterVolume', 50);
-  const [activeSounds, setActiveSounds] = useLocalStorage<string[]>('activeSounds', []);
+  const [selectedSounds, setSelectedSounds] = useLocalStorage<string[]>('selectedSounds', []);
+  const [isPlaying, setIsPlaying] = useLocalStorage('isPlayingNoise', false);
   const audioContextRef = useRef<AudioContext | null>(null);
   const audioNodesRef = useRef<Map<string, { source: AudioBufferSourceNode; gainNode: GainNode }>>(new Map());
 
@@ -75,26 +76,43 @@ export function useAmbientSounds() {
     return { source, gainNode };
   };
 
-  const toggleSound = async (soundId: string) => {
-    if (!audioContextRef.current) return;
-
-    const isCurrentlyActive = activeSounds.includes(soundId);
-
-    if (isCurrentlyActive) {
-      // Stop the sound
-      const audioNode = audioNodesRef.current.get(soundId);
-      if (audioNode) {
-        audioNode.source.stop();
-        audioNodesRef.current.delete(soundId);
-      }
-      setActiveSounds(activeSounds.filter(id => id !== soundId));
+  const toggleSoundSelection = (soundId: string) => {
+    if (selectedSounds.includes(soundId)) {
+      setSelectedSounds(selectedSounds.filter(id => id !== soundId));
     } else {
-      // Start the sound
+      setSelectedSounds([...selectedSounds, soundId]);
+    }
+  };
+
+  const startSelectedSounds = async () => {
+    if (!audioContextRef.current || selectedSounds.length === 0) return;
+
+    // Stop any currently playing sounds
+    stopAllSounds();
+
+    // Start all selected sounds
+    for (const soundId of selectedSounds) {
       const audioNode = await createLoopingSource(soundId);
       if (audioNode) {
         audioNodesRef.current.set(soundId, audioNode);
-        setActiveSounds([...activeSounds, soundId]);
       }
+    }
+    setIsPlaying(true);
+  };
+
+  const stopAllSounds = () => {
+    audioNodesRef.current.forEach((audioNode) => {
+      audioNode.source.stop();
+    });
+    audioNodesRef.current.clear();
+    setIsPlaying(false);
+  };
+
+  const togglePlayback = () => {
+    if (isPlaying) {
+      stopAllSounds();
+    } else {
+      startSelectedSounds();
     }
   };
 
@@ -112,8 +130,8 @@ export function useAmbientSounds() {
     });
   };
 
-  const isPlaying = (soundId: string) => {
-    return activeSounds.includes(soundId);
+  const isSoundSelected = (soundId: string) => {
+    return selectedSounds.includes(soundId);
   };
 
   // Clean up on unmount
@@ -130,7 +148,10 @@ export function useAmbientSounds() {
     sounds: AMBIENT_SOUNDS,
     masterVolume,
     setMasterVolume,
-    toggleSound,
+    selectedSounds,
     isPlaying,
+    toggleSoundSelection,
+    togglePlayback,
+    isSoundSelected,
   };
 }
