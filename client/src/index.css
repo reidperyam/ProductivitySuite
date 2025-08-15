@@ -197,3 +197,38 @@
   cursor: pointer;
   border: none;
 }
+
+/* Drag and Drop animations */
+.drag-handle-animation {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.drag-handle-animation:hover {
+  transform: scale(1.1);
+}
+
+/* Grid layout for draggable dashboard */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dragging state animations */
+.dragging-over {
+  background: rgba(59, 130, 246, 0.05);
+  border: 2px dashed rgba(59, 130, 246, 0.3);
+  border-radius: 0.5rem;
+}
+
+.dark .dragging-over {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.4);
+}

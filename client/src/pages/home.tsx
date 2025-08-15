@@ -1,13 +1,33 @@
-import { Brain } from "lucide-react";
+import { Brain, RotateCcw } from "lucide-react";
 import { FocusTimer } from "@/components/focus-timer";
 import { AmbientSounds } from "@/components/ambient-sounds";
 import { TaskList } from "@/components/task-list";
 import { NotesSection } from "@/components/notes-section";
+import { DraggableCard } from "@/components/draggable-card";
 import { useTheme } from "@/components/theme-provider";
+import { useDraggableLayout } from "@/hooks/use-draggable-layout";
 import { Sun, Moon } from "lucide-react";
+import { DragDropContext, Droppable } from 'react-beautiful-dnd';
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
+  const { layout, onDragEnd, resetLayout } = useDraggableLayout();
+
+  const renderComponent = (componentType: string) => {
+    switch (componentType) {
+      case 'timer':
+        return <FocusTimer />;
+      case 'sounds':
+        return <AmbientSounds />;
+      case 'tasks':
+        return <TaskList />;
+      case 'notes':
+        return <NotesSection />;
+      default:
+        return null;
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
@@ -21,7 +41,17 @@ export default function Home() {
                 Focus Hub
               </h1>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-3">
+              <Button
+                onClick={resetLayout}
+                data-testid="button-reset-layout"
+                variant="ghost"
+                size="sm"
+                className="text-gray-500 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400"
+              >
+                <RotateCcw className="h-4 w-4 mr-1" />
+                Reset Layout
+              </Button>
               <button
                 onClick={toggleTheme}
                 data-testid="theme-toggle"
@@ -43,19 +73,33 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left Column: Timer and Sound Controls */}
-          <div className="lg:col-span-2 space-y-6">
-            <FocusTimer />
-            <AmbientSounds />
-          </div>
-
-          {/* Right Column: Tasks and Notes */}
-          <div className="space-y-6">
-            <TaskList />
-            <NotesSection />
-          </div>
-        </div>
+        <DragDropContext onDragEnd={onDragEnd}>
+          <Droppable droppableId="dashboard">
+            {(provided, snapshot) => (
+              <div
+                {...provided.droppableProps}
+                ref={provided.innerRef}
+                className={`grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 min-h-[500px] transition-colors duration-200 ${
+                  snapshot.isDraggingOver 
+                    ? 'bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-dashed border-blue-300 dark:border-blue-600' 
+                    : ''
+                }`}
+              >
+                {layout.map((item, index) => (
+                  <DraggableCard
+                    key={item.id}
+                    id={item.id}
+                    index={index}
+                    title={item.title}
+                  >
+                    {renderComponent(item.component)}
+                  </DraggableCard>
+                ))}
+                {provided.placeholder}
+              </div>
+            )}
+          </Droppable>
+        </DragDropContext>
       </main>
     </div>
   );
