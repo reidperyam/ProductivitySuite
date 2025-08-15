@@ -1,0 +1,133 @@
+import { useState, useEffect, useRef } from 'react';
+import { useLocalStorage } from '@/hooks/use-local-storage';
+import { AMBIENT_SOUNDS, generateWhiteNoise, generatePinkNoise } from '@/lib/ambient-sounds';
+import type { AmbientSound } from '@shared/schema';
+
+export function useAmbientSounds() {
+  const [masterVolume, setMasterVolumeStorage] = useLocalStorage('masterVolume', 50);
+  const [activeSounds, setActiveSounds] = useLocalStorage<string[]>('activeSounds', []);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const audioNodesRef = useRef<Map<string, { source: AudioBufferSourceNode; gainNode: GainNode }>>(new Map());
+
+  // Initialize audio context
+  useEffect(() => {
+    const initAudioContext = () => {
+      if (!audioContextRef.current) {
+        audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
+      }
+    };
+
+    // Initialize on first user interaction
+    const handleUserInteraction = () => {
+      initAudioContext();
+      document.removeEventListener('click', handleUserInteraction);
+      document.removeEventListener('keydown', handleUserInteraction);
+    };
+
+    document.addEventListener('click', handleUserInteraction);
+    document.addEventListener('keydown', handleUserInteraction);
+
+    return () => {
+      document.removeEventListener('click', handleUserInteraction);
+      document.removeEventListener('keydown', handleUserInteraction);
+      if (audioContextRef.current) {
+        audioContextRef.current.close();
+      }
+    };
+  }, []);
+
+  const createLoopingSource = async (soundId: string): Promise<{ source: AudioBufferSourceNode; gainNode: GainNode } | null> => {
+    if (!audioContextRef.current) return null;
+
+    const audioContext = audioContextRef.current;
+    let audioBuffer: AudioBuffer;
+
+    // Generate appropriate audio buffer based on sound type
+    switch (soundId) {
+      case 'whitenoise':
+        audioBuffer = generateWhiteNoise(audioContext, 2); // 2 seconds loop
+        break;
+      case 'rain':
+        audioBuffer = generatePinkNoise(audioContext, 4); // Pink noise for rain-like sound
+        break;
+      default:
+        // For other sounds, we'll use generated noise as placeholder
+        // In a real app, you'd load actual audio files
+        audioBuffer = generatePinkNoise(audioContext, 3);
+        break;
+    }
+
+    const source = audioContext.createBufferSource();
+    const gainNode = audioContext.createGain();
+
+    source.buffer = audioBuffer;
+    source.loop = true;
+    source.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+
+    // Set volume based on master volume
+    gainNode.gain.setValueAtTime((masterVolume / 100) * 0.3, audioContext.currentTime);
+
+    source.start();
+    return { source, gainNode };
+  };
+
+  const toggleSound = async (soundId: string) => {
+    if (!audioContextRef.current) return;
+
+    const isCurrentlyActive = activeSounds.includes(soundId);
+
+    if (isCurrentlyActive) {
+      // Stop the sound
+      const audioNode = audioNodesRef.current.get(soundId);
+      if (audioNode) {
+        audioNode.source.stop();
+        audioNodesRef.current.delete(soundId);
+      }
+      setActiveSounds(activeSounds.filter(id => id !== soundId));
+    } else {
+      // Start the sound
+      const audioNode = await createLoopingSource(soundId);
+      if (audioNode) {
+        audioNodesRef.current.set(soundId, audioNode);
+        setActiveSounds([...activeSounds, soundId]);
+      }
+    }
+  };
+
+  const setMasterVolume = (volume: number) => {
+    setMasterVolumeStorage(volume);
+    
+    // Update volume for all active sounds
+    audioNodesRef.current.forEach((audioNode) => {
+      if (audioContextRef.current) {
+        audioNode.gainNode.gain.setValueAtTime(
+          (volume / 100) * 0.3, 
+          audioContextRef.current.currentTime
+        );
+      }
+    });
+  };
+
+  const isPlaying = (soundId: string) => {
+    return activeSounds.includes(soundId);
+  };
+
+  // Clean up on unmount
+  useEffect(() => {
+    return () => {
+      audioNodesRef.current.forEach((audioNode) => {
+        audioNode.source.stop();
+      });
+      audioNodesRef.current.clear();
+    };
+  }, []);
+
+  return {
+    sounds: AMBIENT_SOUNDS,
+    masterVolume,
+    setMasterVolume,
+    toggleSound,
+    isPlaying,
+  };
+}
