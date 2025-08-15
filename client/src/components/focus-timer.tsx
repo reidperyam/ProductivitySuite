@@ -30,18 +30,18 @@ export function FocusTimer() {
 
       {/* Timer Display */}
       <div className="text-center mb-6">
-        <div className="text-4xl font-bold text-gray-900 dark:text-white mb-3 font-mono">
+        <div className="text-4xl font-bold text-gray-900 dark:text-white mb-6 font-mono">
           {formatTime(timeRemaining)}
         </div>
         <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-4">
-          <div 
+          <div
             className="bg-primary-500 h-2 rounded-full transition-all duration-1000"
             style={{ width: `${progress}%` }}
           />
         </div>
-        
+
         {/* Timer Controls */}
-        <Button 
+        <Button
           onClick={toggleTimer}
           data-testid="timer-toggle"
           className="bg-primary-500 hover:bg-primary-600 text-white px-6 py-2"
