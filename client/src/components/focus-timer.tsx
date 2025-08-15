@@ -69,7 +69,7 @@ export function FocusTimer() {
             data-testid={`button-preset-${duration}`}
             disabled={isRunning}
             variant={selectedDuration === duration ? "default" : "outline"}
-            className={`h-10 text-sm font-medium ${
+            className={`h-10 text-sm font-medium flex items-center justify-center ${
               selectedDuration === duration
                 ? 'bg-primary-500 hover:bg-primary-600 text-white border-primary-500'
                 : 'border-gray-300 dark:border-gray-600 hover:border-primary-500 dark:hover:border-primary-500'
