@@ -37,12 +37,22 @@ export function useAmbientSounds() {
   }, []);
 
   const createLoopingSource = async (soundId: string): Promise<{ source: AudioBufferSourceNode; gainNode: GainNode } | null> => {
-    if (!audioContextRef.current || soundId !== 'whitenoise') return null;
+    if (!audioContextRef.current) return null;
 
     const audioContext = audioContextRef.current;
+    let audioBuffer: AudioBuffer;
     
-    // Generate white noise audio buffer
-    const audioBuffer = generateWhiteNoise(audioContext, 2); // 2 seconds loop
+    // Generate appropriate audio buffer based on sound type
+    switch (soundId) {
+      case 'whitenoise':
+        audioBuffer = generateWhiteNoise(audioContext, 2); // 2 seconds loop
+        break;
+      case 'rain':
+        audioBuffer = generatePinkNoise(audioContext, 4); // Pink noise for rain-like sound
+        break;
+      default:
+        return null;
+    }
 
     const source = audioContext.createBufferSource();
     const gainNode = audioContext.createGain();

@@ -8,6 +8,13 @@ export const AMBIENT_SOUNDS: AmbientSound[] = [
     color: '#6b7280',
     active: false,
   },
+  {
+    id: 'rain',
+    name: 'Rain',
+    icon: 'fas fa-cloud-rain',
+    color: '#3b82f6',
+    active: false,
+  },
 ];
 
 // Generate white noise
