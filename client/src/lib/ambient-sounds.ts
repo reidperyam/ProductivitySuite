@@ -2,45 +2,10 @@ import type { AmbientSound } from '@shared/schema';
 
 export const AMBIENT_SOUNDS: AmbientSound[] = [
   {
-    id: 'rain',
-    name: 'Rain',
-    icon: 'fas fa-cloud-rain',
-    color: '#3b82f6',
-    active: false,
-  },
-  {
-    id: 'forest',
-    name: 'Forest',
-    icon: 'fas fa-tree',
-    color: '#10b981',
-    active: false,
-  },
-  {
-    id: 'ocean',
-    name: 'Ocean',
-    icon: 'fas fa-water',
-    color: '#06b6d4',
-    active: false,
-  },
-  {
     id: 'whitenoise',
     name: 'White Noise',
     icon: 'fas fa-broadcast-tower',
     color: '#6b7280',
-    active: false,
-  },
-  {
-    id: 'cafe',
-    name: 'Cafe',
-    icon: 'fas fa-coffee',
-    color: '#d97706',
-    active: false,
-  },
-  {
-    id: 'fireplace',
-    name: 'Fireplace',
-    icon: 'fas fa-fire',
-    color: '#f97316',
     active: false,
   },
 ];

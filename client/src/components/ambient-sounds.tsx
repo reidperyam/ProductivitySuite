@@ -36,34 +36,28 @@ export function AmbientSounds() {
         </div>
       </div>
 
-      {/* Sound Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        {sounds.map((sound) => {
-          const playing = isPlaying(sound.id);
-          return (
-            <div key={sound.id} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 text-center transition-colors duration-300">
-              <div className="mb-3">
-                <i className={`${sound.icon} text-2xl mb-2`} style={{ color: sound.color }} />
-                <p className="text-sm font-medium text-gray-900 dark:text-white">{sound.name}</p>
-              </div>
-              <Button
-                onClick={() => toggleSound(sound.id)}
-                data-testid={`button-sound-${sound.id}`}
-                variant={playing ? "default" : "secondary"}
-                size="sm"
-                className={`w-full text-sm ${
-                  playing 
-                    ? `bg-primary-500 hover:bg-primary-600 text-white` 
-                    : `bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-300`
-                }`}
-                style={playing ? { backgroundColor: sound.color, borderColor: sound.color } : {}}
-              >
-                <i className={`fas ${playing ? 'fa-pause' : 'fa-play'} mr-1`} />
-                {playing ? 'Playing' : 'Play'}
-              </Button>
-            </div>
-          );
-        })}
+      {/* White Noise Control */}
+      <div className="flex items-center justify-center">
+        <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 text-center transition-colors duration-300 max-w-xs w-full">
+          <div className="mb-4">
+            <i className="fas fa-broadcast-tower text-3xl mb-3" style={{ color: '#6b7280' }} />
+            <p className="text-lg font-medium text-gray-900 dark:text-white">White Noise</p>
+          </div>
+          <Button
+            onClick={() => toggleSound('whitenoise')}
+            data-testid="button-sound-whitenoise"
+            variant={isPlaying('whitenoise') ? "default" : "secondary"}
+            size="lg"
+            className={`w-full text-base px-6 py-3 ${
+              isPlaying('whitenoise')
+                ? 'bg-primary-500 hover:bg-primary-600 text-white' 
+                : 'bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-300'
+            }`}
+          >
+            <i className={`fas ${isPlaying('whitenoise') ? 'fa-pause' : 'fa-play'} mr-2`} />
+            {isPlaying('whitenoise') ? 'Stop' : 'Play'}
+          </Button>
+        </div>
       </div>
     </div>
   );
