@@ -35,15 +35,6 @@ export function FocusTimer() {
           <Clock className="h-5 w-5 text-primary-500 mr-2" />
           Focus Timer
         </h2>
-        <div className="flex items-center space-x-2">
-          <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-            currentSession === 'focus' 
-              ? 'bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200'
-              : 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200'
-          }`}>
-            {currentSession === 'focus' ? 'Focus Session' : 'Break Session'}
-          </span>
-        </div>
       </div>
 
       {/* Timer Display */}
