@@ -83,20 +83,6 @@ export function TaskList() {
   return (
     <Card className="h-full flex flex-col">
       <CardContent className="flex-1 flex flex-col p-6">
-        {/* Clear Completed Button */}
-        <div className="flex justify-end mb-4">
-          <Button
-            onClick={clearCompleted}
-            data-testid="button-clear-completed"
-            variant="ghost"
-            size="sm"
-            className="text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400"
-            disabled={completedCount === 0}
-          >
-            <Trash2 className="h-4 w-4 mr-1" />
-            Clear completed
-          </Button>
-        </div>
         {/* Add New Task */}
         <div className="mb-6">
           <div className="flex space-x-3">
