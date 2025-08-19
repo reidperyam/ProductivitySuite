@@ -62,7 +62,7 @@ export function AmbientSounds() {
                     key={sound.id}
                     onClick={() => toggleSoundSelection(sound.id)}
                     data-testid={`button-select-${sound.id}`}
-                    className={`group relative overflow-hidden rounded-xl p-5 text-center flex flex-col items-center justify-center transition-all duration-300 transform hover:scale-105 ${
+                    className={`group relative overflow-hidden rounded-xl p-5 text-center flex flex-col items-center justify-center transition-all duration-300 transform hover:scale-105 border-2 bg-gray-50 dark:bg-gray-700 ${
                       selected
                         ? "border-primary-500 bg-primary-50 dark:bg-primary-900/20 shadow-md"
                         : "border-transparent hover:border-gray-300 dark:hover:border-gray-600"
