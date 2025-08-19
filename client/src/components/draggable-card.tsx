@@ -16,13 +16,13 @@ export function DraggableCard({ id, index, title, children }: DraggableCardProps
         <div
           ref={provided.innerRef}
           {...provided.draggableProps}
-          className={`flex-1 min-w-[300px] max-w-[400px] transition-all duration-300 ${
+          className={`min-w-[300px] max-w-[400px] h-[500px] transition-all duration-300 ${
             snapshot.isDragging 
               ? 'shadow-lg ring-2 ring-blue-500 ring-opacity-50 z-10' 
               : ''
           }`}
         >
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 transition-colors duration-300 h-full">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 transition-colors duration-300 h-full flex flex-col">
             <div 
               {...provided.dragHandleProps}
               className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 cursor-grab active:cursor-grabbing hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
@@ -41,4 +41,3 @@ export function DraggableCard({ id, index, title, children }: DraggableCardProps
     </Draggable>
   );
 }
-
