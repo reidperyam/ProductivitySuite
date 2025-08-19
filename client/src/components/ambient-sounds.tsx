@@ -1,7 +1,7 @@
 import { Music, Volume2, Play, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { useAmbientSounds } from "@/hooks/use-ambient-sounds";
 
 export function AmbientSounds() {
@@ -33,7 +33,7 @@ export function AmbientSounds() {
       <CardHeader className="pb-4">
         <div className="flex items-center justify-center">
           <div className="flex items-center space-x-6">
-            <Volume2 className="h-8 w-8 text-gray-500 dark:text-gray-400 p-2" />
+            <Volume2 className="h-8 w-8 text-gray-500 dark:text-gray-400 pl-4" />
             <div className="w-40">
               <Slider
                 value={[masterVolume]}
