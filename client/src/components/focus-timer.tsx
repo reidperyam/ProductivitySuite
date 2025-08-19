@@ -59,23 +59,26 @@ export function FocusTimer() {
         </div>
 
         {/* Duration Presets */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {TIMER_PRESETS.map((duration) => (
-            <Button
-              key={duration}
-              onClick={() => setDuration(duration)}
-              data-testid={`button-preset-${duration}`}
-              disabled={isRunning}
-              variant={selectedDuration === duration ? "default" : "outline"}
-              className={`h-10 text-sm font-medium flex items-center justify-center ${
-                selectedDuration === duration
-                  ? 'bg-primary-500 hover:bg-primary-600 text-white border-primary-500'
-                  : 'border-gray-300 dark:border-gray-600 hover:border-primary-500 dark:hover:border-primary-500'
-              }`}
-            >
-              {duration}m
-            </Button>
-          ))}
+        <div className="flex justify-center">
+          <div className="flex gap-3 p-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+            {TIMER_PRESETS.map((duration) => (
+              <Button
+                key={duration}
+                onClick={() => setDuration(duration)}
+                data-testid={`button-preset-${duration}`}
+                disabled={isRunning}
+                variant={selectedDuration === duration ? "default" : "outline"}
+                size="sm"
+                className={`h-8 w-12 text-xs font-medium flex items-center justify-center ${
+                  selectedDuration === duration
+                    ? 'bg-primary-500 hover:bg-primary-600 text-white border-primary-500'
+                    : 'border-gray-300 dark:border-gray-600 hover:border-primary-500 dark:hover:border-primary-500 bg-white dark:bg-gray-800'
+                }`}
+              >
+                {duration}m
+              </Button>
+            ))}
+          </div>
         </div>
       </CardContent>
     </Card>
