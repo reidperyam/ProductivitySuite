@@ -145,15 +145,6 @@
   background-color: var(--success-600);
 }
 
-/* Additional gradient backgrounds */
-.dark .bg-gray-850 {
-  background-color: hsl(217.2 32.6% 12%);
-}
-
-.dark .bg-gray-750 {
-  background-color: hsl(217.2 32.6% 15%);
-}
-
 /* Warning colors */
 .text-warning-500 {
   color: var(--warning-500);

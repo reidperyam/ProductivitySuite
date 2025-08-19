@@ -76,12 +76,10 @@ export function TaskList() {
   const completedCount = migratedTasks.filter(task => task.completed).length;
 
   return (
-    <div className="bg-gradient-to-br from-white to-gray-50/50 dark:from-gray-800 dark:to-gray-850 rounded-xl shadow-lg border border-gray-200/60 dark:border-gray-700/60 p-8 transition-all duration-300 hover:shadow-xl backdrop-blur-sm">
-      <div className="flex items-center justify-between mb-8">
-        <h2 className="text-xl font-bold bg-gradient-to-r from-primary-600 to-primary-700 bg-clip-text text-transparent flex items-center">
-          <div className="bg-gradient-to-br from-primary-500 to-primary-600 p-2 rounded-lg mr-3 shadow-lg">
-            <CheckSquare className="h-5 w-5 text-white" />
-          </div>
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 transition-colors duration-300">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
+          <CheckSquare className="h-5 w-5 text-primary-500 mr-2" />
           Tasks
         </h2>
         <Button
@@ -89,45 +87,40 @@ export function TaskList() {
           data-testid="button-clear-completed"
           variant="ghost"
           size="sm"
-          className="text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-all duration-200 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg px-3 py-2"
+          className="text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400"
           disabled={completedCount === 0}
         >
-          <Trash2 className="h-4 w-4 mr-2" />
+          <Trash2 className="h-4 w-4 mr-1" />
           Clear completed
         </Button>
       </div>
 
       {/* Add New Task */}
-      <div className="mb-8">
-        <div className="flex space-x-4">
+      <div className="mb-6">
+        <div className="flex space-x-3">
           <Input
             value={newTaskText}
             onChange={(e) => setNewTaskText(e.target.value)}
             onKeyPress={handleKeyPress}
             placeholder="Add a new task..."
             data-testid="input-new-task"
-            className="flex-1 bg-white/80 dark:bg-gray-900/80 border-gray-200 dark:border-gray-600 rounded-xl px-4 py-3 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all duration-200 shadow-sm"
+            className="flex-1"
           />
           <Button
             onClick={addTask}
             data-testid="button-add-task"
             disabled={!newTaskText.trim()}
-            className="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-xl px-6 py-3 shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:transform-none"
           >
-            <Plus className="h-5 w-5" />
+            <Plus className="h-4 w-4" />
           </Button>
         </div>
       </div>
 
       {/* Task List */}
-      <div className="max-h-96 overflow-y-auto overflow-x-hidden rounded-xl">
+      <div className="max-h-80 overflow-y-auto overflow-x-hidden">
         {migratedTasks.length === 0 ? (
-          <div className="text-center py-16 text-gray-500 dark:text-gray-400">
-            <div className="bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 rounded-full p-6 w-24 h-24 mx-auto mb-4 flex items-center justify-center">
-              <CheckSquare className="h-8 w-8 text-gray-400" />
-            </div>
-            <p className="text-lg font-medium mb-2">No tasks yet</p>
-            <p className="text-sm opacity-75">Add your first task above to get started!</p>
+          <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+            No tasks yet. Add one above to get started!
           </div>
         ) : (
           <DragDropContext onDragEnd={handleDragEnd}>
@@ -136,10 +129,10 @@ export function TaskList() {
                 <div
                   {...provided.droppableProps}
                   ref={provided.innerRef}
-                  className={`space-y-4 transition-all duration-300 ${
+                  className={`space-y-3 transition-colors duration-200 ${
                     snapshot.isDraggingOver 
-                      ? 'bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900/30 dark:to-primary-800/20 rounded-xl p-4 border-2 border-dashed border-primary-300 dark:border-primary-600 shadow-inner' 
-                      : 'p-2'
+                      ? 'bg-blue-50 dark:bg-blue-900/20 rounded-lg p-2 border-2 border-dashed border-blue-300 dark:border-blue-600' 
+                      : ''
                   }`}
                 >
                   {sortedTasks.map((task, index) => (
@@ -149,17 +142,17 @@ export function TaskList() {
                           ref={provided.innerRef}
                           {...provided.draggableProps}
                           data-testid={`task-item-${task.id}`}
-                          className={`flex items-center space-x-4 p-4 bg-gradient-to-r from-white to-gray-50/80 dark:from-gray-700 dark:to-gray-750 rounded-xl border border-gray-200/60 dark:border-gray-600/60 transition-all duration-300 hover:shadow-md hover:scale-[1.02] ${
-                            task.completed ? 'opacity-60' : ''
+                          className={`flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg transition-all duration-300 ${
+                            task.completed ? 'opacity-75' : ''
                           } ${
                             snapshot.isDragging 
-                              ? 'shadow-2xl bg-white dark:bg-gray-600 ring-2 ring-primary-500 ring-opacity-50 scale-105' 
+                              ? 'shadow-lg bg-white dark:bg-gray-600 ring-2 ring-blue-500 ring-opacity-50' 
                               : ''
                           }`}
                         >
                           <div 
                             {...provided.dragHandleProps}
-                            className="text-gray-400 dark:text-gray-500 hover:text-primary-500 dark:hover:text-primary-400 cursor-grab active:cursor-grabbing transition-colors duration-200 p-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-600"
+                            className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 cursor-grab active:cursor-grabbing"
                           >
                             <GripVertical className="h-4 w-4" />
                           </div>
@@ -167,10 +160,9 @@ export function TaskList() {
                             checked={task.completed}
                             onCheckedChange={() => toggleTask(task.id)}
                             data-testid={`checkbox-task-${task.id}`}
-                            className="data-[state=checked]:bg-gradient-to-br data-[state=checked]:from-primary-500 data-[state=checked]:to-primary-600 data-[state=checked]:border-primary-500"
                           />
                           <span 
-                            className={`flex-1 text-base font-medium transition-all duration-200 ${
+                            className={`flex-1 text-sm ${
                               task.completed 
                                 ? 'text-gray-500 dark:text-gray-400 line-through' 
                                 : 'text-gray-900 dark:text-white'
@@ -183,7 +175,7 @@ export function TaskList() {
                             data-testid={`button-remove-task-${task.id}`}
                             variant="ghost"
                             size="sm"
-                            className="text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 p-2 rounded-lg transition-all duration-200"
+                            className="text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 p-1"
                           >
                             <X className="h-4 w-4" />
                           </Button>
@@ -201,31 +193,11 @@ export function TaskList() {
 
       {/* Task Stats */}
       {migratedTasks.length > 0 && (
-        <div className="mt-6 pt-6 border-t border-gradient-to-r from-transparent via-gray-200 to-transparent dark:via-gray-600">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full"></div>
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300" data-testid="text-task-total">
-                {migratedTasks.length} tasks total
-              </span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-gradient-to-br from-success-400 to-success-600 rounded-full"></div>
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300" data-testid="text-task-completed">
-                {completedCount} completed
-              </span>
-            </div>
+        <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
+          <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+            <span data-testid="text-task-total">{migratedTasks.length} tasks total</span>
+            <span data-testid="text-task-completed">{completedCount} completed</span>
           </div>
-          {migratedTasks.length > 0 && (
-            <div className="mt-3">
-              <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
-                <div 
-                  className="h-full bg-gradient-to-r from-success-400 to-success-600 rounded-full transition-all duration-500 ease-out"
-                  style={{ width: `${(completedCount / migratedTasks.length) * 100}%` }}
-                ></div>
-              </div>
-            </div>
-          )}
         </div>
       )}
     </div>
