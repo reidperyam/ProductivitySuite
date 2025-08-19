@@ -179,16 +179,6 @@ export function TaskList() {
           )}
         </div>
       </CardContent>
-
-      {/* Task Stats */}
-      {migratedTasks.length > 0 && (
-        <CardFooter className="pt-4 border-t border-gray-200 dark:border-gray-600">
-          <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400 w-full">
-            <span data-testid="text-task-total">{migratedTasks.length} tasks total</span>
-            <span data-testid="text-task-completed">{completedCount} completed</span>
-          </div>
-        </CardFooter>
-      )}
     </Card>
   );
 }
