@@ -1,37 +1,66 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type Task, type InsertTask, type UserPreferences } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
 // you might need
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // Task management
+  getTasks(): Promise<Task[]>;
+  createTask(task: InsertTask): Promise<Task>;
+  updateTask(id: string, updates: Partial<Task>): Promise<Task | undefined>;
+  deleteTask(id: string): Promise<boolean>;
+  
+  // User preferences
+  getPreferences(): Promise<UserPreferences | undefined>;
+  updatePreferences(preferences: UserPreferences): Promise<UserPreferences>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private tasks: Map<string, Task>;
+  private preferences: UserPreferences | undefined;
 
   constructor() {
-    this.users = new Map();
+    this.tasks = new Map();
+    this.preferences = undefined;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getTasks(): Promise<Task[]> {
+    return Array.from(this.tasks.values()).sort((a, b) => a.order - b.order);
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async createTask(insertTask: InsertTask): Promise<Task> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const task: Task = { 
+      ...insertTask, 
+      id,
+      createdAt: new Date(),
+      order: this.tasks.size
+    };
+    this.tasks.set(id, task);
+    return task;
+  }
+
+  async updateTask(id: string, updates: Partial<Task>): Promise<Task | undefined> {
+    const task = this.tasks.get(id);
+    if (!task) return undefined;
+    
+    const updatedTask = { ...task, ...updates };
+    this.tasks.set(id, updatedTask);
+    return updatedTask;
+  }
+
+  async deleteTask(id: string): Promise<boolean> {
+    return this.tasks.delete(id);
+  }
+
+  async getPreferences(): Promise<UserPreferences | undefined> {
+    return this.preferences;
+  }
+
+  async updatePreferences(preferences: UserPreferences): Promise<UserPreferences> {
+    this.preferences = preferences;
+    return preferences;
   }
 }
 

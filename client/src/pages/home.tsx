@@ -84,7 +84,7 @@ export default function Home() {
                     ? 'bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-dashed border-blue-300 dark:border-blue-600' 
                     : ''
                 }`}
-              ></div>
+              >
                 {layout.map((item, index) => (
                   <DraggableCard
                     key={item.id}
