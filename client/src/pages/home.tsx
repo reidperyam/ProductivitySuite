@@ -82,7 +82,7 @@ export default function Home() {
               <div
                 {...provided.droppableProps}
                 ref={provided.innerRef}
-                className={`grid grid-cols-[repeat(auto-fit,350px)] gap-x-2 gap-y-3 min-h-[500px] transition-colors duration-200 justify-start ${
+                className={`grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] auto-rows-[75px] gap-2 min-h-[500px] transition-colors duration-200 ${
                   snapshot.isDraggingOver 
                     ? 'bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-dashed border-blue-300 dark:border-blue-600' 
                     : ''
@@ -94,6 +94,7 @@ export default function Home() {
                     id={item.id}
                     index={index}
                     title={item.title}
+                    size={item.size}
                   >
                     {renderComponent(item.component)}
                   </DraggableCard>

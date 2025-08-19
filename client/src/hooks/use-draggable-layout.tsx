@@ -6,14 +6,15 @@ export interface LayoutItem {
   id: string;
   component: 'timer' | 'sounds' | 'tasks' | 'notes' | 'test';
   title: string;
+  size: 'small' | 'medium' | 'large' | 'tall';
 }
 
 const defaultLayout: LayoutItem[] = [
-  { id: 'timer', component: 'timer', title: 'Focus Timer' },
-  { id: 'sounds', component: 'sounds', title: 'Ambient Sounds' },
-  { id: 'tasks', component: 'tasks', title: 'Tasks' },
-  { id: 'notes', component: 'notes', title: 'Scratch Pad' },
-  { id: 'test', component: 'test', title: 'Test' },
+  { id: 'timer', component: 'timer', title: 'Focus Timer', size: 'medium' },
+  { id: 'sounds', component: 'sounds', title: 'Ambient Sounds', size: 'medium' },
+  { id: 'test', component: 'test', title: 'Test', size: 'tall' },
+  { id: 'tasks', component: 'tasks', title: 'Tasks', size: 'medium' },
+  { id: 'notes', component: 'notes', title: 'Scratch Pad', size: 'medium' },
 ];
 
 export function useDraggableLayout() {

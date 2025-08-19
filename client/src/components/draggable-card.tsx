@@ -2,10 +2,26 @@ import { ReactNode } from "react";
 import { Draggable } from "react-beautiful-dnd";
 import { GripVertical } from "lucide-react";
 
+function getGridSpanClasses(size: 'small' | 'medium' | 'large' | 'tall') {
+  switch (size) {
+    case 'small':
+      return 'col-span-1 row-span-1 h-[150px]';
+    case 'medium':
+      return 'col-span-1 row-span-2 h-[300px]';
+    case 'large':
+      return 'col-span-2 row-span-2 h-[300px]';
+    case 'tall':
+      return 'col-span-1 row-span-4 h-[612px]';
+    default:
+      return 'col-span-1 row-span-2 h-[300px]';
+  }
+}
+
 interface DraggableCardProps {
   id: string;
   index: number;
   title: string;
+  size: 'small' | 'medium' | 'large' | 'tall';
   children: ReactNode;
 }
 
@@ -13,6 +29,7 @@ export function DraggableCard({
   id,
   index,
   title,
+  size,
   children,
 }: DraggableCardProps) {
   return (
@@ -21,9 +38,7 @@ export function DraggableCard({
         <div
           ref={provided.innerRef}
           {...provided.draggableProps}
-          className={`w-[350px] ${
-            id === 'test' ? 'h-[612px]' : 'h-[300px]'
-          } transition-all duration-300 ${
+          className={`transition-all duration-300 ${getGridSpanClasses(size)} ${
             snapshot.isDragging
               ? "shadow-lg ring-2 ring-blue-500 ring-opacity-50 z-10"
               : ""
