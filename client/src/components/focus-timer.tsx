@@ -22,9 +22,6 @@ export function FocusTimer() {
 
   return (
     <Card className="h-full flex flex-col">
-      <CardHeader className="pb-4">
-      </CardHeader>
-
       <CardContent className="flex-1 flex flex-col">
         {/* Timer Display */}
         <div className="flex-1 flex flex-col justify-center items-center mb-6">
