@@ -16,7 +16,7 @@ export function DraggableCard({ id, index, title, children }: DraggableCardProps
         <div
           ref={provided.innerRef}
           {...provided.draggableProps}
-          className={`min-w-[300px] max-w-[400px] h-[500px] transition-all duration-300 ${
+          className={`w-[350px] h-[500px] transition-all duration-300 ${
             snapshot.isDragging 
               ? 'shadow-lg ring-2 ring-blue-500 ring-opacity-50 z-10' 
               : ''
