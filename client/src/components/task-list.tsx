@@ -20,13 +20,13 @@ export function TaskList() {
 
   const addTask = () => {
     if (newTaskText.trim()) {
-      const maxOrder = migratedTasks.length > 0 ? Math.max(...migratedTasks.map(t => t.order || 0)) : -1;
+      const minOrder = migratedTasks.length > 0 ? Math.min(...migratedTasks.map(t => t.order || 0)) : 1;
       const newTask: Task = {
         id: Date.now().toString(),
         text: newTaskText.trim(),
         completed: false,
         createdAt: new Date(),
-        order: maxOrder + 1,
+        order: minOrder - 1,
       };
       const updatedTasks = [...migratedTasks, newTask];
       setTasks(updatedTasks);
