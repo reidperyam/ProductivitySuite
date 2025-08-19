@@ -1,6 +1,6 @@
-import { ReactNode } from 'react';
-import { Draggable } from 'react-beautiful-dnd';
-import { GripVertical } from 'lucide-react';
+import { ReactNode } from "react";
+import { Draggable } from "react-beautiful-dnd";
+import { GripVertical } from "lucide-react";
 
 interface DraggableCardProps {
   id: string;
@@ -9,21 +9,26 @@ interface DraggableCardProps {
   children: ReactNode;
 }
 
-export function DraggableCard({ id, index, title, children }: DraggableCardProps) {
+export function DraggableCard({
+  id,
+  index,
+  title,
+  children,
+}: DraggableCardProps) {
   return (
     <Draggable draggableId={id} index={index}>
       {(provided, snapshot) => (
         <div
           ref={provided.innerRef}
           {...provided.draggableProps}
-          className={`w-[350px] h-[285px] transition-all duration-300 ${
-            snapshot.isDragging 
-              ? 'shadow-lg ring-2 ring-blue-500 ring-opacity-50 z-10' 
-              : ''
+          className={`w-[350px] h-[300px] transition-all duration-300 ${
+            snapshot.isDragging
+              ? "shadow-lg ring-2 ring-blue-500 ring-opacity-50 z-10"
+              : ""
           }`}
         >
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 transition-colors duration-300 h-full flex flex-col">
-            <div 
+            <div
               {...provided.dragHandleProps}
               className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 cursor-grab active:cursor-grabbing hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
             >
@@ -32,9 +37,7 @@ export function DraggableCard({ id, index, title, children }: DraggableCardProps
               </h3>
               <GripVertical className="h-5 w-5 text-gray-400 dark:text-gray-500" />
             </div>
-            <div className="flex-1 flex flex-col">
-              {children}
-            </div>
+            <div className="flex-1 flex flex-col">{children}</div>
           </div>
         </div>
       )}
