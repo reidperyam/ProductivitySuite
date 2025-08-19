@@ -5,6 +5,7 @@ export const taskSchema = z.object({
   text: z.string(),
   completed: z.boolean(),
   createdAt: z.date(),
+  order: z.number(),
 });
 
 export const timerSettingsSchema = z.object({
@@ -34,5 +35,5 @@ export type TimerSettings = z.infer<typeof timerSettingsSchema>;
 export type AmbientSound = z.infer<typeof ambientSoundSchema>;
 export type UserPreferences = z.infer<typeof userPreferencesSchema>;
 
-export const insertTaskSchema = taskSchema.omit({ id: true, createdAt: true });
+export const insertTaskSchema = taskSchema.omit({ id: true, createdAt: true, order: true });
 export type InsertTask = z.infer<typeof insertTaskSchema>;
