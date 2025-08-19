@@ -64,7 +64,7 @@ export function AmbientSounds() {
         {/* Noise Selection */}
         <div className="flex-1 mb-6">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {sounds.map((sound) => {
+            {sounds && sounds.map((sound) => {
               const selected = isSoundSelected(sound.id);
               return (
                 <button

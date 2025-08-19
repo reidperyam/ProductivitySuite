@@ -32,7 +32,7 @@ export function DraggableCard({ id, index, title, children }: DraggableCardProps
               </h3>
               <GripVertical className="h-5 w-5 text-gray-400 dark:text-gray-500" />
             </div>
-            <div className="p-0">
+            <div className="flex-1 flex flex-col">
               {children}
             </div>
           </div>
