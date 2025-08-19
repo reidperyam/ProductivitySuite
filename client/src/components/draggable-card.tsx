@@ -5,15 +5,15 @@ import { GripVertical } from "lucide-react";
 function getGridSpanClasses(size: 'small' | 'medium' | 'large' | 'tall') {
   switch (size) {
     case 'small':
-      return 'col-span-1 row-span-1 h-[150px]';
+      return 'col-span-1 row-span-2 h-[150px]';
     case 'medium':
-      return 'col-span-1 row-span-2 h-[300px]';
+      return 'col-span-1 row-span-4 h-[300px]';
     case 'large':
-      return 'col-span-2 row-span-2 h-[300px]';
+      return 'col-span-2 row-span-4 h-[300px]';
     case 'tall':
-      return 'col-span-1 row-span-4 h-[612px]';
+      return 'col-span-1 row-span-8 h-[600px]';
     default:
-      return 'col-span-1 row-span-2 h-[300px]';
+      return 'col-span-1 row-span-4 h-[300px]';
   }
 }
 
