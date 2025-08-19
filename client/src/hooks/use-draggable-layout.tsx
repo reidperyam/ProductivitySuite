@@ -12,7 +12,7 @@ const defaultLayout: LayoutItem[] = [
   { id: 'timer', component: 'timer', title: 'Focus Timer' },
   { id: 'sounds', component: 'sounds', title: 'Ambient Sounds' },
   { id: 'tasks', component: 'tasks', title: 'Tasks' },
-  { id: 'notes', component: 'notes', title: 'Notes' },
+  { id: 'notes', component: 'notes', title: 'Scratch Pad' },
 ];
 
 export function useDraggableLayout() {
