@@ -5,6 +5,46 @@ import { GripVertical } from 'lucide-react';
 interface DraggableCardProps {
   id: string;
   index: number;
+  title: string;
+  children: ReactNode;
+}
+
+export function DraggableCard({ id, index, title, children }: DraggableCardProps) {
+  return (
+    <Draggable draggableId={id} index={index}>
+      {(provided, snapshot) => (
+        <div
+          ref={provided.innerRef}
+          {...provided.draggableProps}
+          className={`flex-1 min-w-[300px] max-w-[400px] transition-all duration-300 ${
+            snapshot.isDragging 
+              ? 'shadow-lg ring-2 ring-blue-500 ring-opacity-50 z-10' 
+              : ''
+          }`}
+        >
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 transition-colors duration-300 h-full">
+            <div 
+              {...provided.dragHandleProps}
+              className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 cursor-grab active:cursor-grabbing hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
+            >
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                {title}
+              </h3>
+              <GripVertical className="h-5 w-5 text-gray-400 dark:text-gray-500" />
+            </div>
+            <div className="p-0">
+              {children}
+            </div>
+          </div>
+        </div>
+      )}
+    </Draggable>
+  );
+}
+
+interface DraggableCardProps {
+  id: string;
+  index: number;
   children: ReactNode;
   title: string;
 }

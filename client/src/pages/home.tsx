@@ -79,12 +79,12 @@ export default function Home() {
               <div
                 {...provided.droppableProps}
                 ref={provided.innerRef}
-                className={`grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3 min-h-[500px] transition-colors duration-200 ${
+                className={`flex flex-wrap gap-3 min-h-[500px] transition-colors duration-200 ${
                   snapshot.isDraggingOver 
                     ? 'bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-dashed border-blue-300 dark:border-blue-600' 
                     : ''
                 }`}
-              >
+              ></div>
                 {layout.map((item, index) => (
                   <DraggableCard
                     key={item.id}
