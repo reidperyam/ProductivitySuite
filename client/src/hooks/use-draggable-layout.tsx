@@ -4,7 +4,7 @@ import { DropResult } from 'react-beautiful-dnd';
 
 export interface LayoutItem {
   id: string;
-  component: 'timer' | 'sounds' | 'tasks' | 'notes';
+  component: 'timer' | 'sounds' | 'tasks' | 'notes' | 'test';
   title: string;
 }
 
@@ -13,6 +13,7 @@ const defaultLayout: LayoutItem[] = [
   { id: 'sounds', component: 'sounds', title: 'Ambient Sounds' },
   { id: 'tasks', component: 'tasks', title: 'Tasks' },
   { id: 'notes', component: 'notes', title: 'Scratch Pad' },
+  { id: 'test', component: 'test', title: 'Test' },
 ];
 
 export function useDraggableLayout() {

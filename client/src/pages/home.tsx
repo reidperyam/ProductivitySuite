@@ -3,6 +3,7 @@ import { FocusTimer } from "@/components/focus-timer";
 import { AmbientSounds } from "@/components/ambient-sounds";
 import { TaskList } from "@/components/task-list";
 import { NotesSection } from "@/components/notes-section";
+import { TestCard } from "@/components/test-card";
 import { DraggableCard } from "@/components/draggable-card";
 import { useTheme } from "@/components/theme-provider";
 import { useDraggableLayout } from "@/hooks/use-draggable-layout";
@@ -24,6 +25,8 @@ export default function Home() {
         return <TaskList />;
       case 'notes':
         return <NotesSection />;
+      case 'test':
+        return <TestCard />;
       default:
         return null;
     }
