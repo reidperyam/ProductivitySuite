@@ -59,7 +59,7 @@ export function FocusTimer() {
         </div>
 
         {/* Duration Presets */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {TIMER_PRESETS.map((duration) => (
             <Button
               key={duration}
