@@ -117,7 +117,7 @@ export function TaskList() {
       </div>
 
       {/* Task List */}
-      <div className="max-h-80 overflow-y-auto">
+      <div className="max-h-80 overflow-y-auto overflow-x-hidden">
         {migratedTasks.length === 0 ? (
           <div className="text-center py-8 text-gray-500 dark:text-gray-400">
             No tasks yet. Add one above to get started!
