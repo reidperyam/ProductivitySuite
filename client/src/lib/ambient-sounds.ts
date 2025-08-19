@@ -3,28 +3,28 @@ import type { AmbientSound } from '@shared/schema';
 export const AMBIENT_SOUNDS: AmbientSound[] = [
   {
     id: 'whitenoise',
-    name: 'White Noise',
+    name: 'White',
     icon: 'fas fa-wave-square',
     color: '#8B5CF6',
     active: false,
   },
   {
     id: 'pinknoise',
-    name: 'Pink Noise',
+    name: 'Pink',
     icon: 'fas fa-water',
     color: '#EC4899',
     active: false,
   },
   {
     id: 'brownnoise',
-    name: 'Brown Noise',
+    name: 'Brown',
     icon: 'fas fa-mountain',
     color: '#A16207',
     active: false,
   },
   {
     id: 'greynoise',
-    name: 'Grey Noise',
+    name: 'Grey',
     icon: 'fas fa-wind',
     color: '#6B7280',
     active: false,
