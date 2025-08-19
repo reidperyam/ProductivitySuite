@@ -22,19 +22,22 @@ export function FocusTimer() {
 
   return (
     <Card className="h-full flex flex-col">
-      <CardContent className="flex-1 flex flex-col">
+      <CardHeader className="pb-4">
         {/* Timer Display */}
-        <div className="flex-1 flex flex-col justify-center items-center mb-6">
-          <div className="text-4xl font-bold text-gray-900 dark:text-white mb-6 font-mono">
+        <div className="flex flex-col items-center">
+          <div className="text-4xl font-bold text-gray-900 dark:text-white mb-4 font-mono">
             {formatTime(timeRemaining)}
           </div>
-          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-4">
+          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
             <div
               className="bg-primary-500 h-2 rounded-full transition-all duration-1000"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
+      </CardHeader>
+
+      <CardContent className="flex-1 flex flex-col">
 
         {/* Duration Presets */}
         <div className="flex justify-center mb-6">
