@@ -12,7 +12,7 @@ export function TaskList() {
   const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', []);
   const [newTaskText, setNewTaskText] = useState('');
 
-  // Migrate existing tasks to include order field
+  // Migrate existing tasks to include order field and ensure we're working with the latest state
   const migratedTasks = tasks.map((task, index) => ({
     ...task,
     order: task.order !== undefined ? task.order : index,
@@ -28,23 +28,27 @@ export function TaskList() {
         createdAt: new Date(),
         order: maxOrder + 1,
       };
-      setTasks([...migratedTasks, newTask]);
+      const updatedTasks = [...migratedTasks, newTask];
+      setTasks(updatedTasks);
       setNewTaskText('');
     }
   };
 
   const toggleTask = (id: string) => {
-    setTasks(migratedTasks.map(task => 
+    const updatedTasks = migratedTasks.map(task => 
       task.id === id ? { ...task, completed: !task.completed } : task
-    ));
+    );
+    setTasks(updatedTasks);
   };
 
   const removeTask = (id: string) => {
-    setTasks(migratedTasks.filter(task => task.id !== id));
+    const updatedTasks = migratedTasks.filter(task => task.id !== id);
+    setTasks(updatedTasks);
   };
 
   const clearCompleted = () => {
-    setTasks(migratedTasks.filter(task => !task.completed));
+    const updatedTasks = migratedTasks.filter(task => !task.completed);
+    setTasks(updatedTasks);
   };
 
   const handleDragEnd = (result: DropResult) => {
