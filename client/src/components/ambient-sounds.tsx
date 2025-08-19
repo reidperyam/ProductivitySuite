@@ -62,20 +62,20 @@ export function AmbientSounds() {
                     key={sound.id}
                     onClick={() => toggleSoundSelection(sound.id)}
                     data-testid={`button-select-${sound.id}`}
-                    className={`group relative overflow-hidden rounded-xl p-4 text-center flex flex-col items-center justify-center transition-all duration-300 transform hover:scale-105 border-2 bg-gray-50 dark:bg-gray-700 h-20 w-full max-w-[120px] mx-auto ${
+                    className={`group relative overflow-hidden rounded-xl p-2 text-center flex flex-col items-center justify-center transition-all duration-300 transform hover:scale-105 border-2 bg-gray-50 dark:bg-gray-700 h-16 w-full max-w-[120px] mx-auto ${
                       selected
                         ? "border-primary-500 bg-primary-50 dark:bg-primary-900/20 shadow-md"
                         : "border-transparent hover:border-gray-300 dark:hover:border-gray-600"
                     }`}
                   >
-                    <div className="mb-2">
+                    <div className="mb-1">
                       <i
-                        className={`${sound.icon} text-2xl`}
+                        className={`${sound.icon} text-lg`}
                         style={{ color: selected ? sound.color : "#9ca3af" }}
                       />
                     </div>
                     <p
-                      className={`text-sm font-medium ${
+                      className={`text-xs font-medium ${
                         selected
                           ? "text-gray-900 dark:text-white"
                           : "text-gray-600 dark:text-gray-400"
