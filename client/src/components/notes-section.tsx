@@ -101,7 +101,7 @@ export function NotesSection() {
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Write your notes here... They'll be saved automatically as you type."
             data-testid="textarea-notes"
-            className="w-full h-full resize-none min-h-[200px]"
+            className="w-full h-full resize-none min-h-[134px]"
           />
         </div>
       </CardContent>
