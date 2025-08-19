@@ -37,29 +37,10 @@ export function FocusTimer() {
               style={{ width: `${progress}%` }}
             />
           </div>
-
-          {/* Timer Controls */}
-          <Button
-            onClick={toggleTimer}
-            data-testid="timer-toggle"
-            className="bg-primary-500 hover:bg-primary-600 text-white px-6 py-2"
-          >
-            {isRunning ? (
-              <>
-                <Pause className="h-4 w-4 mr-2" />
-                Pause
-              </>
-            ) : (
-              <>
-                <Play className="h-4 w-4 mr-2" />
-                Start
-              </>
-            )}
-          </Button>
         </div>
 
         {/* Duration Presets */}
-        <div className="flex justify-center">
+        <div className="flex justify-center mb-6">
           <div className="flex gap-3 p-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
             {TIMER_PRESETS.map((duration) => (
               <Button
@@ -79,6 +60,27 @@ export function FocusTimer() {
               </Button>
             ))}
           </div>
+        </div>
+
+        {/* Timer Controls */}
+        <div className="flex justify-center">
+          <Button
+            onClick={toggleTimer}
+            data-testid="timer-toggle"
+            className="bg-primary-500 hover:bg-primary-600 text-white px-6 py-2"
+          >
+            {isRunning ? (
+              <>
+                <Pause className="h-4 w-4 mr-2" />
+                Pause
+              </>
+            ) : (
+              <>
+                <Play className="h-4 w-4 mr-2" />
+                Start
+              </>
+            )}
+          </Button>
         </div>
       </CardContent>
     </Card>
