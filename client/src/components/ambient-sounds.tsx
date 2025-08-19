@@ -45,7 +45,7 @@ export function AmbientSounds() {
                 data-testid="slider-master-volume"
               />
             </div>
-            <span className="text-lg text-gray-600 dark:text-gray-400 font-mono w-16">
+            <span className="text-lg text-gray-600 dark:text-gray-400 font-mono w-16 pl-2">
               {masterVolume}%
             </span>
           </div>
