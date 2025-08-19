@@ -105,18 +105,6 @@ export function NotesSection() {
           />
         </div>
       </CardContent>
-
-      {/* Notes Footer */}
-      <CardFooter className="pt-4 border-t border-gray-200 dark:border-gray-600">
-        <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 w-full">
-          <span data-testid="text-word-count">
-            {wordCount} {wordCount === 1 ? 'word' : 'words'}
-          </span>
-          <span data-testid="text-last-saved">
-            {lastSaved ? `Last saved ${formatLastSaved(lastSaved)}` : ''}
-          </span>
-        </div>
-      </CardFooter>
     </Card>
   );
 }
