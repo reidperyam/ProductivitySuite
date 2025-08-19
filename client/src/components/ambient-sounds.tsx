@@ -33,11 +33,10 @@ export function AmbientSounds() {
   return (
     <Card className="h-full flex flex-col">
       <CardHeader className="pb-4">
-        <div className="flex items-center justify-between">
-          <div></div>
-          <div className="flex items-center space-x-3">
-            <Volume2 className="h-4 w-4 text-gray-500 dark:text-gray-400" />
-            <div className="w-20">
+        <div className="flex items-center justify-center">
+          <div className="flex items-center space-x-6">
+            <Volume2 className="h-8 w-8 text-gray-500 dark:text-gray-400" />
+            <div className="w-40">
               <Slider
                 value={[masterVolume]}
                 onValueChange={(value) => setMasterVolume(value[0])}
@@ -46,7 +45,7 @@ export function AmbientSounds() {
                 data-testid="slider-master-volume"
               />
             </div>
-            <span className="text-sm text-gray-600 dark:text-gray-400 font-mono w-8">
+            <span className="text-lg text-gray-600 dark:text-gray-400 font-mono w-16">
               {masterVolume}%
             </span>
           </div>
