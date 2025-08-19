@@ -37,11 +37,11 @@ export function FocusTimer() {
         </div>
       </CardHeader>
 
-      <CardContent className="flex-1 flex flex-col">
+      <CardContent className="flex-1 flex flex-col p-4">
 
         {/* Duration Presets */}
-        <div className="flex justify-center mb-6">
-          <div className="flex gap-3 p-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+        <div className="flex justify-center mb-4">
+          <div className="flex gap-2 p-1.5 bg-gray-100 dark:bg-gray-700 rounded-lg">
             {TIMER_PRESETS.map((duration) => (
               <Button
                 key={duration}
@@ -50,7 +50,7 @@ export function FocusTimer() {
                 disabled={isRunning}
                 variant={selectedDuration === duration ? "default" : "outline"}
                 size="sm"
-                className={`h-8 w-12 text-xs font-medium flex items-center justify-center ${
+                className={`h-7 w-11 text-xs font-medium flex items-center justify-center ${
                   selectedDuration === duration
                     ? 'bg-primary-500 hover:bg-primary-600 text-white border-primary-500'
                     : 'border-gray-300 dark:border-gray-600 hover:border-primary-500 dark:hover:border-primary-500 bg-white dark:bg-gray-800'
