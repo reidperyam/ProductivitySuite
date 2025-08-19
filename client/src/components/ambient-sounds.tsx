@@ -22,10 +22,6 @@ export function AmbientSounds() {
     return (
       <Card className="h-full flex flex-col">
         <CardHeader className="pb-4">
-          <CardTitle className="flex items-center text-lg">
-            <Music className="h-5 w-5 text-primary-500 mr-2" />
-            Ambient Noise
-          </CardTitle>
         </CardHeader>
         <CardContent className="flex-1 flex items-center justify-center">
           <p className="text-gray-500 dark:text-gray-400">Loading sounds...</p>
@@ -38,10 +34,7 @@ export function AmbientSounds() {
     <Card className="h-full flex flex-col">
       <CardHeader className="pb-4">
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center text-lg">
-            <Music className="h-5 w-5 text-primary-500 mr-2" />
-            Ambient Noise
-          </CardTitle>
+          <div></div>
           <div className="flex items-center space-x-3">
             <Volume2 className="h-4 w-4 text-gray-500 dark:text-gray-400" />
             <div className="w-20">

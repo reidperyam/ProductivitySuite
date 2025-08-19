@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useCallback } from 'react';
 import { StickyNote, Copy, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -46,15 +45,15 @@ export function NotesSection() {
     if (!date) return '';
     const now = new Date();
     const diffMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60));
-    
+
     if (diffMinutes < 1) return 'Just now';
     if (diffMinutes === 1) return '1 minute ago';
     if (diffMinutes < 60) return `${diffMinutes} minutes ago`;
-    
+
     const diffHours = Math.floor(diffMinutes / 60);
     if (diffHours === 1) return '1 hour ago';
     if (diffHours < 24) return `${diffHours} hours ago`;
-    
+
     return date.toLocaleDateString();
   };
 
@@ -64,10 +63,6 @@ export function NotesSection() {
     <Card className="h-full flex flex-col">
       <CardHeader className="pb-4">
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center text-lg">
-            <StickyNote className="h-5 w-5 text-primary-500 mr-2" />
-            Notes
-          </CardTitle>
           <div className="flex items-center space-x-3">
             {/* Auto-save indicator */}
             <span 

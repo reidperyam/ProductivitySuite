@@ -1,4 +1,3 @@
-
 import { Clock, Play, Pause, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
@@ -24,12 +23,8 @@ export function FocusTimer() {
   return (
     <Card className="h-full flex flex-col">
       <CardHeader className="pb-4">
-        <CardTitle className="flex items-center text-lg">
-          <Clock className="h-5 w-5 text-primary-500 mr-2" />
-          Focus Timer
-        </CardTitle>
       </CardHeader>
-      
+
       <CardContent className="flex-1 flex flex-col">
         {/* Timer Display */}
         <div className="flex-1 flex flex-col justify-center items-center mb-6">

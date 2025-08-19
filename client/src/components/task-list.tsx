@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { CheckSquare, Plus, X, Trash2, GripVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -81,10 +80,6 @@ export function TaskList() {
     <Card className="h-full flex flex-col">
       <CardHeader className="pb-4">
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center text-lg">
-            <CheckSquare className="h-5 w-5 text-primary-500 mr-2" />
-            Tasks
-          </CardTitle>
           <Button
             onClick={clearCompleted}
             data-testid="button-clear-completed"
