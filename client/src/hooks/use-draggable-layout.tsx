@@ -2,19 +2,35 @@ import { useState } from 'react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { DropResult } from 'react-beautiful-dnd';
 
+export interface CardSize {
+  cols: number;
+  rows: number;
+}
+
 export interface LayoutItem {
   id: string;
   component: 'timer' | 'sounds' | 'tasks' | 'notes' | 'test';
   title: string;
-  size: 'small' | 'medium' | 'large' | 'tall';
+  size: CardSize;
 }
 
+// Predefined card sizes for consistency
+export const CARD_SIZES = {
+  small: { cols: 1, rows: 3 },    // Small card
+  medium: { cols: 1, rows: 4 },   // Standard card
+  large: { cols: 2, rows: 4 },    // Wide card
+  tall: { cols: 1, rows: 6 },     // Tall card
+  extraTall: { cols: 1, rows: 8 }, // Extra tall card
+  wide: { cols: 3, rows: 3 },     // Full width short
+  hero: { cols: 2, rows: 6 },     // Large feature card
+} as const;
+
 const defaultLayout: LayoutItem[] = [
-  { id: 'timer', component: 'timer', title: 'Focus Timer', size: 'medium' },
-  { id: 'sounds', component: 'sounds', title: 'Ambient Sounds', size: 'medium' },
-  { id: 'test', component: 'test', title: 'Test', size: 'tall' },
-  { id: 'tasks', component: 'tasks', title: 'Tasks', size: 'medium' },
-  { id: 'notes', component: 'notes', title: 'Scratch Pad', size: 'medium' },
+  { id: 'timer', component: 'timer', title: 'Focus Timer', size: CARD_SIZES.medium },
+  { id: 'sounds', component: 'sounds', title: 'Ambient Sounds', size: CARD_SIZES.medium },
+  { id: 'test', component: 'test', title: 'Test', size: CARD_SIZES.tall },
+  { id: 'tasks', component: 'tasks', title: 'Tasks', size: CARD_SIZES.medium },
+  { id: 'notes', component: 'notes', title: 'Scratch Pad', size: CARD_SIZES.medium },
 ];
 
 export function useDraggableLayout() {

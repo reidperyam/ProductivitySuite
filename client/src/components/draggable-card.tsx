@@ -2,26 +2,20 @@ import { ReactNode } from "react";
 import { Draggable } from "react-beautiful-dnd";
 import { GripVertical } from "lucide-react";
 
-function getGridSpanClasses(size: 'small' | 'medium' | 'large' | 'tall') {
-  switch (size) {
-    case 'small':
-      return 'col-span-1 row-span-2 h-[150px]';
-    case 'medium':
-      return 'col-span-1 row-span-4 h-[300px]';
-    case 'large':
-      return 'col-span-2 row-span-4 h-[300px]';
-    case 'tall':
-      return 'col-span-1 row-span-8 h-[600px]';
-    default:
-      return 'col-span-1 row-span-4 h-[300px]';
-  }
+interface CardSize {
+  cols: number;
+  rows: number;
+}
+
+function getGridSpanClasses(size: CardSize) {
+  return `col-span-${size.cols} row-span-${size.rows}`;
 }
 
 interface DraggableCardProps {
   id: string;
   index: number;
   title: string;
-  size: 'small' | 'medium' | 'large' | 'tall';
+  size: CardSize;
   children: ReactNode;
 }
 

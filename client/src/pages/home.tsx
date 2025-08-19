@@ -82,7 +82,7 @@ export default function Home() {
               <div
                 {...provided.droppableProps}
                 ref={provided.innerRef}
-                className={`grid grid-cols-3 auto-rows-[75px] gap-1 min-h-[500px] transition-colors duration-200 ${
+                className={`grid grid-cols-3 auto-rows-[80px] gap-3 min-h-[500px] transition-colors duration-200 ${
                   snapshot.isDraggingOver 
                     ? 'bg-blue-50 dark:bg-blue-900/20 rounded-lg border-2 border-dashed border-blue-300 dark:border-blue-600' 
                     : ''
