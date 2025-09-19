@@ -1,4 +1,3 @@
-
 import { useState, useRef, useCallback } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -18,24 +17,34 @@ export function ImageHolder() {
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFileUpload = useCallback((files: FileList) => {
+  const handleFileUpload = useCallback(async (files: FileList) => {
     const imageFiles = Array.from(files).filter(file => file.type.startsWith('image/'));
-    
-    imageFiles.forEach((file, index) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const dataUrl = e.target?.result as string;
-        const newImage: StoredImage = {
-          id: (Date.now() + index).toString() + Math.random().toString(36).substr(2, 9),
-          dataUrl,
-          name: file.name,
-          size: file.size,
-          uploadedAt: new Date(),
+
+    const readFile = (file: File, index: number): Promise<StoredImage> => {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target?.result as string;
+          const newImage: StoredImage = {
+            id: (Date.now() + index).toString() + Math.random().toString(36).substr(2, 9),
+            dataUrl,
+            name: file.name,
+            size: file.size,
+            uploadedAt: new Date(),
+          };
+          resolve(newImage);
         };
-        setImages(prev => [newImage, ...prev]);
-      };
-      reader.readAsDataURL(file);
-    });
+        reader.readAsDataURL(file);
+      });
+    };
+
+    // Process all files and wait for all to complete
+    const processedImages = await Promise.all(
+      imageFiles.map((file, index) => readFile(file, index))
+    );
+
+    // Update state once with all processed images
+    setImages(prev => [...processedImages, ...prev]);
   }, [setImages]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
