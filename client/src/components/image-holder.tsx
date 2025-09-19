@@ -153,9 +153,9 @@ export function ImageHolder() {
         {/* Images Grid */}
         <div className="flex-1 overflow-auto">
           {images.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-gray-500 dark:text-gray-400">
-              <ImageIcon className="h-8 w-8 mb-2 opacity-50" />
-              <p className="text-sm text-center">No images yet</p>
+            <div className="flex flex-col items-center justify-center py-2 text-gray-500 dark:text-gray-400">
+              <ImageIcon className="h-4 w-4 mb-1 opacity-50" />
+              <p className="text-xs text-center">No images yet</p>
               <p className="text-xs text-center opacity-75">Upload or paste to get started</p>
             </div>
           ) : (
