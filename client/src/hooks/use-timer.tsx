@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 
@@ -8,6 +9,7 @@ export function useTimer() {
   const [selectedDuration, setSelectedDurationStorage] = useLocalStorage<TimerPreset>('selectedDuration', 30);
   const [timeRemaining, setTimeRemaining] = useState(selectedDuration * 60);
   const [isRunning, setIsRunning] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const totalTime = selectedDuration * 60;
@@ -36,10 +38,12 @@ export function useTimer() {
   // Timer logic
   useEffect(() => {
     if (isRunning) {
+      setHasStarted(true);
       intervalRef.current = setInterval(() => {
         setTimeRemaining(prev => {
           if (prev <= 1) {
             setIsRunning(false);
+            setHasStarted(false);
             playNotification();
             return 0;
           }
@@ -60,12 +64,12 @@ export function useTimer() {
     };
   }, [isRunning, playNotification]);
 
-  // Update time when duration changes
+  // Update time when duration changes (only if timer hasn't started)
   useEffect(() => {
-    if (!isRunning) {
+    if (!hasStarted) {
       setTimeRemaining(selectedDuration * 60);
     }
-  }, [selectedDuration, isRunning]);
+  }, [selectedDuration, hasStarted]);
 
   const toggleTimer = () => {
     setIsRunning(prev => !prev);
@@ -73,12 +77,13 @@ export function useTimer() {
 
   const resetTimer = () => {
     setIsRunning(false);
+    setHasStarted(false);
     setTimeRemaining(selectedDuration * 60);
   };
 
   const setDuration = (duration: TimerPreset) => {
     setSelectedDurationStorage(duration);
-    if (!isRunning) {
+    if (!hasStarted) {
       setTimeRemaining(duration * 60);
     }
   };
