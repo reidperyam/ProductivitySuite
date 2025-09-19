@@ -4,6 +4,7 @@ import { AmbientSounds } from "@/components/ambient-sounds";
 import { TaskList } from "@/components/task-list";
 import { NotesSection } from "@/components/notes-section";
 import { TestCard } from "@/components/test-card";
+import { ImageHolder } from "@/components/image-holder";
 import { DraggableCard } from "@/components/draggable-card";
 import { useTheme } from "@/components/theme-provider";
 import { useDraggableLayout } from "@/hooks/use-draggable-layout";
@@ -27,6 +28,8 @@ export default function Home() {
         return <NotesSection />;
       case 'test':
         return <TestCard />;
+      case 'images':
+        return <ImageHolder />;
       default:
         return null;
     }

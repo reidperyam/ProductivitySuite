@@ -9,7 +9,7 @@ export interface CardSize {
 
 export interface LayoutItem {
   id: string;
-  component: 'timer' | 'sounds' | 'tasks' | 'notes' | 'test';
+  component: 'timer' | 'sounds' | 'tasks' | 'notes' | 'test' | 'images';
   title: string;
   size: CardSize;
 }
@@ -27,10 +27,11 @@ export const CARD_SIZES = {
 
 const defaultLayout: LayoutItem[] = [
   { id: 'timer', component: 'timer', title: 'Focus Timer', size: CARD_SIZES.medium },
-  { id: 'sounds', component: 'sounds', title: 'Ambient Sounds', size: CARD_SIZES.medium },
+  { id: 'sounds', component: 'sounds', title: 'Ambient Sounds', size: CARD_SIZES.large },
+  { id: 'tasks', component: 'tasks', title: 'Tasks', size: CARD_SIZES.tall },
+  { id: 'notes', component: 'notes', title: 'Notes', size: CARD_SIZES.large },
+  { id: 'images', component: 'images', title: 'Images', size: CARD_SIZES.tall },
   { id: 'test', component: 'test', title: 'Test', size: CARD_SIZES.tall },
-  { id: 'tasks', component: 'tasks', title: 'Tasks', size: CARD_SIZES.medium },
-  { id: 'notes', component: 'notes', title: 'Scratch Pad', size: CARD_SIZES.medium },
 ];
 
 export function useDraggableLayout() {
