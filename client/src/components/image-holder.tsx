@@ -2,6 +2,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Upload, ImageIcon, X } from 'lucide-react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { CARD_SIZES } from '@/hooks/use-draggable-layout';
@@ -21,18 +22,16 @@ export function ImageHolder() {
   const [selectedImage, setSelectedImage] = useState<StoredImage | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Update card size based on whether there are images
+  // Keep card size consistent regardless of image count
   useEffect(() => {
-    const newSize = images.length > 0 ? CARD_SIZES.tall : CARD_SIZES.small;
-
     setLayout((currentLayout: any[]) => 
       currentLayout.map(item => 
         item.id === 'images' 
-          ? { ...item, size: newSize }
+          ? { ...item, size: CARD_SIZES.medium }
           : item
       )
     );
-  }, [images.length, setLayout]);
+  }, [setLayout]);
 
   const handleFileUpload = useCallback(async (files: FileList) => {
     const imageFiles = Array.from(files).filter(file => file.type.startsWith('image/'));
@@ -167,9 +166,15 @@ export function ImageHolder() {
           </div>
         </div>
 
-        {/* Images Grid */}
-        <div className="flex-1 overflow-auto">
-          {images.length > 0 && (
+        {/* Images Display */}
+        <div className="flex-1 flex flex-col">
+          {images.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-2 text-gray-500 dark:text-gray-400">
+              <ImageIcon className="h-4 w-4 mb-1 opacity-50" />
+              <p className="text-xs text-center">No images yet</p>
+              <p className="text-xs text-center opacity-75">Upload or paste to get started</p>
+            </div>
+          ) : (
             <>
               <div className="flex justify-between items-center mb-3">
                 <span className="text-sm text-gray-600 dark:text-gray-400">
@@ -184,37 +189,46 @@ export function ImageHolder() {
                   Clear All
                 </Button>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                {images.map((image) => (
-                  <div key={image.id} className="relative group">
-                    <div 
-                      className="aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 cursor-pointer hover:opacity-80 transition-opacity"
-                      onClick={() => setSelectedImage(image)}
-                    >
-                      <img
-                        src={image.dataUrl}
-                        alt={image.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => removeImage(image.id)}
-                      className="absolute -top-2 -right-2 h-6 w-6 p-0 rounded-full bg-red-500 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <X className="h-3 w-3" />
-                    </Button>
-                    <div className="mt-1">
-                      <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
-                        {image.name}
-                      </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-500">
-                        {formatFileSize(image.size)}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+              
+              <div className="flex-1 flex items-center justify-center px-8">
+                <Carousel className="w-full max-w-xs">
+                  <CarouselContent>
+                    {images.map((image) => (
+                      <CarouselItem key={image.id}>
+                        <div className="relative group">
+                          <div 
+                            className="aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 cursor-pointer hover:opacity-80 transition-opacity"
+                            onClick={() => setSelectedImage(image)}
+                          >
+                            <img
+                              src={image.dataUrl}
+                              alt={image.name}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => removeImage(image.id)}
+                            className="absolute -top-2 -right-2 h-6 w-6 p-0 rounded-full bg-red-500 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
+                          <div className="mt-2 text-center">
+                            <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
+                              {image.name}
+                            </p>
+                            <p className="text-xs text-gray-500 dark:text-gray-500">
+                              {formatFileSize(image.size)}
+                            </p>
+                          </div>
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </Carousel>
               </div>
             </>
           )}
