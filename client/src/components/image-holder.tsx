@@ -109,8 +109,8 @@ export function ImageHolder() {
   };
 
   return (
-    <Card className={`flex flex-col ${images.length === 0 ? 'h-auto' : 'h-full'}`}>
-      <CardContent className={`flex flex-col p-4 ${images.length === 0 ? '' : 'flex-1'}`}>
+    <Card className="h-full flex flex-col">
+      <CardContent className="flex-1 flex flex-col p-4">
         {/* Upload Area */}
         <div
           className={`border-2 border-dashed rounded-lg p-4 mb-4 transition-all duration-200 ${
@@ -151,10 +151,10 @@ export function ImageHolder() {
         </div>
 
         {/* Images Grid */}
-        <div className={images.length === 0 ? 'min-h-0' : 'flex-1 overflow-auto'}>
+        <div className="flex-1 overflow-auto">
           {images.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-6 text-gray-500 dark:text-gray-400">
-              <ImageIcon className="h-8 w-8 mb-2 opacity-50" />
+            <div className="flex flex-col items-center justify-center h-full text-gray-500 dark:text-gray-400">
+              <ImageIcon className="h-12 w-12 mb-2 opacity-50" />
               <p className="text-sm text-center">No images yet</p>
               <p className="text-xs text-center opacity-75">Upload or paste to get started</p>
             </div>
