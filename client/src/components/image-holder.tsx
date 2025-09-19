@@ -1,8 +1,9 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Upload, X, Image as ImageIcon } from 'lucide-react';
+import { Upload, ImageIcon, X } from 'lucide-react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
+import { CARD_SIZES } from '@/hooks/use-draggable-layout';
 
 interface StoredImage {
   id: string;
@@ -15,7 +16,21 @@ interface StoredImage {
 export function ImageHolder() {
   const [images, setImages] = useLocalStorage<StoredImage[]>('stored-images', []);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [layout, setLayout] = useLocalStorage('dashboard-layout', []);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Update card size based on whether there are images
+  useEffect(() => {
+    const newSize = images.length > 0 ? CARD_SIZES.tall : CARD_SIZES.small;
+
+    setLayout((currentLayout: any[]) => 
+      currentLayout.map(item => 
+        item.id === 'images' 
+          ? { ...item, size: newSize }
+          : item
+      )
+    );
+  }, [images.length, setLayout]);
 
   const handleFileUpload = useCallback(async (files: FileList) => {
     const imageFiles = Array.from(files).filter(file => file.type.startsWith('image/'));
