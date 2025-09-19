@@ -64,7 +64,6 @@ export function ImageHolder() {
       if (item.type.startsWith('image/')) {
         const file = item.getAsFile();
         if (file) {
-          handleFileUpload(new FileList() as any);
           // Handle single file from clipboard
           const reader = new FileReader();
           reader.onload = (event) => {
