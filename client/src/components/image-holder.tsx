@@ -22,16 +22,16 @@ export function ImageHolder() {
   const [selectedImage, setSelectedImage] = useState<StoredImage | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Keep card size consistent at medium size
+  // Resize card based on image count
   useEffect(() => {
     setLayout((currentLayout: any[]) => 
       currentLayout.map(item => 
         item.id === 'images' 
-          ? { ...item, size: CARD_SIZES.medium }
+          ? { ...item, size: images.length === 0 ? CARD_SIZES.small : CARD_SIZES.medium }
           : item
       )
     );
-  }, [setLayout]);
+  }, [images.length, setLayout]);
 
   const handleFileUpload = useCallback(async (files: FileList) => {
     const imageFiles = Array.from(files).filter(file => file.type.startsWith('image/'));
