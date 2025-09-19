@@ -19,22 +19,22 @@ export function ImageHolder() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = useCallback((files: FileList) => {
-    Array.from(files).forEach((file) => {
-      if (file.type.startsWith('image/')) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const dataUrl = e.target?.result as string;
-          const newImage: StoredImage = {
-            id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
-            dataUrl,
-            name: file.name,
-            size: file.size,
-            uploadedAt: new Date(),
-          };
-          setImages(prev => [newImage, ...prev]);
+    const imageFiles = Array.from(files).filter(file => file.type.startsWith('image/'));
+    
+    imageFiles.forEach((file, index) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target?.result as string;
+        const newImage: StoredImage = {
+          id: (Date.now() + index).toString() + Math.random().toString(36).substr(2, 9),
+          dataUrl,
+          name: file.name,
+          size: file.size,
+          uploadedAt: new Date(),
         };
-        reader.readAsDataURL(file);
-      }
+        setImages(prev => [newImage, ...prev]);
+      };
+      reader.readAsDataURL(file);
     });
   }, [setImages]);
 
