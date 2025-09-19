@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Upload, ImageIcon, X } from 'lucide-react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { CARD_SIZES } from '@/hooks/use-draggable-layout';
@@ -17,6 +18,7 @@ export function ImageHolder() {
   const [images, setImages] = useLocalStorage<StoredImage[]>('stored-images', []);
   const [isDragOver, setIsDragOver] = useState(false);
   const [layout, setLayout] = useLocalStorage('dashboard-layout', []);
+  const [selectedImage, setSelectedImage] = useState<StoredImage | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Update card size based on whether there are images
@@ -185,7 +187,10 @@ export function ImageHolder() {
               <div className="grid grid-cols-2 gap-2">
                 {images.map((image) => (
                   <div key={image.id} className="relative group">
-                    <div className="aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <div 
+                      className="aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 cursor-pointer hover:opacity-80 transition-opacity"
+                      onClick={() => setSelectedImage(image)}
+                    >
                       <img
                         src={image.dataUrl}
                         alt={image.name}
@@ -214,6 +219,31 @@ export function ImageHolder() {
             </>
           )}
         </div>
+
+        {/* Image Modal */}
+        <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+          <DialogContent className="max-w-4xl max-h-[90vh] p-0">
+            <DialogHeader className="p-6 pb-2">
+              <DialogTitle className="text-lg font-semibold">
+                {selectedImage?.name}
+              </DialogTitle>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                {selectedImage && formatFileSize(selectedImage.size)} • {selectedImage && new Date(selectedImage.uploadedAt).toLocaleDateString()}
+              </p>
+            </DialogHeader>
+            <div className="px-6 pb-6">
+              <div className="relative max-h-[70vh] overflow-auto rounded-lg bg-gray-50 dark:bg-gray-900">
+                {selectedImage && (
+                  <img
+                    src={selectedImage.dataUrl}
+                    alt={selectedImage.name}
+                    className="w-full h-auto object-contain"
+                  />
+                )}
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </CardContent>
     </Card>
   );
