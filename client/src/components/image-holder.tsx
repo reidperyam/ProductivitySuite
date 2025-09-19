@@ -22,7 +22,7 @@ export function ImageHolder() {
   const [selectedImage, setSelectedImage] = useState<StoredImage | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Keep card size consistent regardless of image count
+  // Keep card size consistent at medium size
   useEffect(() => {
     setLayout((currentLayout: any[]) => 
       currentLayout.map(item => 
@@ -190,14 +190,14 @@ export function ImageHolder() {
                 </Button>
               </div>
               
-              <div className="flex-1 flex items-center justify-center px-8">
-                <Carousel className="w-full max-w-xs">
+              <div className="flex-1 flex items-center justify-center px-4">
+                <Carousel className="w-full max-w-[200px]">
                   <CarouselContent>
                     {images.map((image) => (
                       <CarouselItem key={image.id}>
                         <div className="relative group">
                           <div 
-                            className="aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 cursor-pointer hover:opacity-80 transition-opacity"
+                            className="aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 cursor-pointer hover:opacity-80 transition-opacity w-full h-32"
                             onClick={() => setSelectedImage(image)}
                           >
                             <img
@@ -210,12 +210,12 @@ export function ImageHolder() {
                             variant="ghost"
                             size="sm"
                             onClick={() => removeImage(image.id)}
-                            className="absolute -top-2 -right-2 h-6 w-6 p-0 rounded-full bg-red-500 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="absolute -top-1 -right-1 h-5 w-5 p-0 rounded-full bg-red-500 hover:bg-red-600 text-white opacity-0 group-hover:opacity-100 transition-opacity"
                           >
-                            <X className="h-3 w-3" />
+                            <X className="h-2.5 w-2.5" />
                           </Button>
-                          <div className="mt-2 text-center">
-                            <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
+                          <div className="mt-1 text-center">
+                            <p className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-full">
                               {image.name}
                             </p>
                             <p className="text-xs text-gray-500 dark:text-gray-500">
@@ -226,8 +226,8 @@ export function ImageHolder() {
                       </CarouselItem>
                     ))}
                   </CarouselContent>
-                  <CarouselPrevious />
-                  <CarouselNext />
+                  <CarouselPrevious className="left-0" />
+                  <CarouselNext className="right-0" />
                 </Carousel>
               </div>
             </>
